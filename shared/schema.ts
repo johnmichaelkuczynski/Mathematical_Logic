@@ -109,6 +109,7 @@ export const insertChatMessageSchema = createInsertSchema(chatMessages).pick({
   message: true,
   response: true,
   model: true,
+  bookIndex: true,
   context: true,
 });
 
