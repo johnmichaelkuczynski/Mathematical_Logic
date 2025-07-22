@@ -5,8 +5,33 @@ interface NavigationSidebarProps {
   bookIndex?: number;
 }
 
-// Create a comprehensive table of contents based on the Mathematical Logic content
-const createTableOfContents = () => {
+// Create a comprehensive table of contents based on book index
+const createTableOfContents = (bookIndex: number = 0) => {
+  if (bookIndex === 1) {
+    // Book 2: Formal Languages and Computation
+    return [
+      { id: "formal-language-theory", title: "Formal Language Theory", level: 0 },
+      { id: "regular-languages", title: "Lecture 1: Regular Languages", level: 1 },
+      { id: "regular-expressions", title: "Regular Expressions", level: 2 },
+      { id: "finite-automata", title: "Finite Automata", level: 2 },
+      { id: "homework-regular", title: "Homework: Regular Languages", level: 2 },
+      
+      { id: "context-free-languages", title: "Context-free Languages", level: 0 },
+      { id: "context-free-grammars", title: "Context-free Grammars", level: 1 },
+      { id: "pushdown-automata", title: "Pushdown Automata", level: 1 },
+      { id: "parsing-trees", title: "Parsing and Parse Trees", level: 1 },
+      { id: "homework-context-free", title: "Homework: Context-free Languages", level: 2 },
+      
+      { id: "automata-theory", title: "Automata Theory", level: 0 },
+      { id: "finite-automata-theory", title: "Finite Automata Theory", level: 1 },
+      { id: "pushdown-automata-theory", title: "Pushdown Automata Theory", level: 1 },
+      { id: "turing-machines", title: "Turing Machines", level: 1 },
+      { id: "decidability", title: "Decidability and Complexity", level: 1 },
+      { id: "homework-automata", title: "Homework: Automata Theory", level: 2 }
+    ];
+  }
+  
+  // Book 1: Mathematical Logic (original content)
   const tableOfContents: Array<{ id: string; title: string; level: number }> = [
     // Course 1: Propositional Logic
     { id: "propositional-logic", title: "Course 1: Propositional Logic", level: 0 },
@@ -80,11 +105,8 @@ const createTableOfContents = () => {
   return tableOfContents;
 };
 
-const tableOfContents = createTableOfContents();
-
-
-
 export default function NavigationSidebar({ bookIndex = 0 }: NavigationSidebarProps) {
+  const tableOfContents = createTableOfContents(bookIndex);
   const handleNavClick = (id: string) => {
     console.log(`Clicking navigation item: ${id}`);
     

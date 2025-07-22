@@ -325,13 +325,14 @@ export default function LivingBook() {
           <div className="flex max-w-none w-full main-content-with-bottom-bar">
             {/* Navigation Sidebar - MOBILE FIX: Wider for readability, normal on desktop */}
             <div className="w-20 md:w-60 flex-shrink-0">
-              <NavigationSidebar />
+              <NavigationSidebar bookIndex={0} />
             </div>
 
             {/* Main Content Area - MOBILE FIX: Maximum space, normal on desktop */}
             <main className="flex-1 max-w-none md:max-w-5xl px-1 md:px-4">
               {/* Document Content */}
               <DocumentContent 
+                bookIndex={0}
                 mathMode={mathMode}
                 onQuestionFromSelection={handleQuestionFromSelection}
                 onTextSelectedForChat={handleTextSelectedForChat}
@@ -358,13 +359,14 @@ export default function LivingBook() {
           <div className="flex max-w-none w-full main-content-with-bottom-bar">
             {/* Navigation Sidebar - MOBILE FIX: Wider for readability, normal on desktop */}
             <div className="w-20 md:w-60 flex-shrink-0">
-              <NavigationSidebar />
+              <NavigationSidebar bookIndex={1} />
             </div>
 
             {/* Main Content Area - MOBILE FIX: Maximum space, normal on desktop */}
             <main className="flex-1 max-w-none md:max-w-5xl px-1 md:px-4">
               {/* Document Content */}
               <DocumentContent 
+                bookIndex={1}
                 mathMode={mathMode}
                 onQuestionFromSelection={handleQuestionFromSelection}
                 onTextSelectedForChat={handleTextSelectedForChat}
