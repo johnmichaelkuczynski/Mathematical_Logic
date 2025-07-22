@@ -301,13 +301,27 @@ export default function NavigationSidebar({ bookIndex = 0 }: NavigationSidebarPr
             }
           }
           
-          // Skip the first match (likely table of contents) if multiple matches exist
-          if (foundElements.length > 1) {
-            element = foundElements[1] as HTMLElement;
-            console.log(`Found element by text search (skipping ToC): ${element.tagName}`);
-          } else if (foundElements.length === 1) {
-            element = foundElements[0] as HTMLElement;
-            console.log(`Found element by text search: ${element.tagName}`);
+          // For Book 4, skip table of contents entries and find actual chapter content
+          if (foundElements.length > 0) {
+            // For Book 4 navigation, look for the last match which should be the actual content
+            let targetElement = foundElements[foundElements.length - 1];
+            
+            // If searching for chapter content (contains ":"), look for matches that come after significant content
+            if (searchText.includes(":") && foundElements.length > 1) {
+              // Find the match that's furthest down in the document (actual chapter content)
+              for (let i = foundElements.length - 1; i >= 0; i--) {
+                const el = foundElements[i] as HTMLElement;
+                const elementPosition = el.getBoundingClientRect().top + window.scrollY;
+                // Use the element that's positioned lower in the document
+                if (elementPosition > 1000) { // Skip elements near the top (table of contents area)
+                  targetElement = el;
+                  break;
+                }
+              }
+            }
+            
+            element = targetElement as HTMLElement;
+            console.log(`Found element by text search (using last/furthest match): ${element.tagName}`);
           }
         }
       }
