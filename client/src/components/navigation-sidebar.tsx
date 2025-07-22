@@ -30,6 +30,52 @@ const createTableOfContents = (bookIndex: number = 0) => {
       { id: "homework-automata", title: "Homework: Automata Theory", level: 2 }
     ];
   }
+
+  if (bookIndex === 2) {
+    // Book 3: Advanced Logical Systems
+    return [
+      { id: "modal-logic", title: "Modal Logic", level: 0 },
+      { id: "basic-modal-operators", title: "Basic Modal Operators", level: 1 },
+      { id: "modal-logic-k", title: "Modal Logic K", level: 1 },
+      { id: "common-modal-systems", title: "Common Modal Systems", level: 1 },
+      { id: "modal-applications", title: "Applications", level: 1 },
+      
+      { id: "temporal-logic", title: "Temporal Logic", level: 0 },
+      { id: "linear-temporal-logic", title: "Linear Temporal Logic (LTL)", level: 1 },
+      { id: "branching-time-logic", title: "Branching Time Logic", level: 1 },
+      { id: "model-checking", title: "Model Checking", level: 1 },
+      { id: "temporal-applications", title: "Applications in Computer Science", level: 1 },
+      
+      { id: "higher-order-logic", title: "Higher-Order Logic", level: 0 },
+      { id: "second-order-logic", title: "Second-Order Logic", level: 1 },
+      { id: "expressive-power", title: "Expressive Power", level: 1 },
+      { id: "completeness-decidability", title: "Completeness and Decidability", level: 1 },
+      { id: "type-theory", title: "Type Theory", level: 1 },
+      { id: "higher-order-applications", title: "Applications", level: 1 },
+      
+      { id: "non-classical-logic", title: "Non-Classical Logic", level: 0 },
+      { id: "many-valued-logic", title: "Many-Valued Logic", level: 1 },
+      { id: "intuitionistic-logic", title: "Intuitionistic Logic", level: 1 },
+      { id: "relevance-logic", title: "Relevance Logic", level: 1 },
+      { id: "paraconsistent-logic", title: "Paraconsistent Logic", level: 1 },
+      { id: "quantum-logic", title: "Quantum Logic", level: 1 },
+      
+      { id: "proof-theory", title: "Advanced Proof Theory", level: 0 },
+      { id: "sequent-calculus", title: "Sequent Calculus", level: 1 },
+      { id: "natural-deduction-advanced", title: "Natural Deduction", level: 1 },
+      { id: "ordinal-analysis", title: "Ordinal Analysis", level: 1 },
+      { id: "linear-logic", title: "Linear Logic", level: 1 },
+      { id: "reverse-mathematics", title: "Reverse Mathematics", level: 1 },
+      
+      { id: "computational-logic", title: "Computational Logic", level: 0 },
+      { id: "automated-theorem-proving", title: "Automated Theorem Proving", level: 1 },
+      { id: "logic-programming", title: "Logic Programming", level: 1 },
+      { id: "model-checking-computational", title: "Model Checking", level: 1 },
+      { id: "sat-solving", title: "SAT Solving", level: 1 },
+      { id: "description-logic", title: "Description Logic", level: 1 },
+      { id: "interactive-theorem-provers", title: "Interactive Theorem Provers", level: 1 }
+    ];
+  }
   
   // Book 1: Mathematical Logic (original content)
   const tableOfContents: Array<{ id: string; title: string; level: number }> = [

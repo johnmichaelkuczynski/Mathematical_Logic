@@ -315,7 +315,7 @@ export default function LivingBook() {
             <TabsList className="grid grid-cols-4 w-full max-w-md">
               <TabsTrigger value="0">Book 1</TabsTrigger>
               <TabsTrigger value="1">Book 2</TabsTrigger>
-              <TabsTrigger value="2" disabled>Book 3</TabsTrigger>
+              <TabsTrigger value="2">Book 3</TabsTrigger>
               <TabsTrigger value="3" disabled>Book 4</TabsTrigger>
             </TabsList>
           </div>
