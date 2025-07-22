@@ -7,6 +7,8 @@ import { bookContent as content4 } from './book-content-4';
 // All books array for dynamic loading based on tab selection
 export const allBooks: BookContent[] = [content1, content2, content3, content4];
 
+
+
 // Function to get full document content as a string
 export function getFullDocumentContent(bookIndex: number = 0): string {
   const book = allBooks[bookIndex];

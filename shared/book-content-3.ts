@@ -9,87 +9,82 @@ export const bookContent: BookContent = {
     {
       id: "modal-logic",
       title: "Modal Logic",
-      content: `
-        <h2>Modal Logic Systems</h2>
-        
-        <p>Modal logic extends classical propositional and predicate logic by introducing operators that express modality - concepts like necessity, possibility, knowledge, belief, time, and obligation.</p>
-        
-        <h3>Basic Modal Operators</h3>
-        <p>The fundamental modal operators are:</p>
-        <ul>
-          <li><strong>□ (Box)</strong> - Necessity operator: □φ means "φ is necessarily true"</li>
-          <li><strong>◇ (Diamond)</strong> - Possibility operator: ◇φ means "φ is possibly true"</li>
-        </ul>
-        
-        <h3>Modal Logic K</h3>
-        <p>The basic modal logic K is defined by the following axiom schema:</p>
-        <p><strong>K:</strong> □(φ → ψ) → (□φ → □ψ)</p>
-        
-        <h3>Common Modal Systems</h3>
-        <ul>
-          <li><strong>T:</strong> K + □φ → φ (reflexivity)</li>
-          <li><strong>S4:</strong> T + □φ → □□φ (transitivity)</li>
-          <li><strong>S5:</strong> S4 + ◇φ → □◇φ (symmetry)</li>
-        </ul>
-        
-        <h3>Applications</h3>
-        <p>Modal logic has numerous applications in:</p>
-        <ul>
-          <li>Philosophy (metaphysical necessity)</li>
-          <li>Computer science (program verification)</li>
-          <li>Artificial intelligence (knowledge representation)</li>
-          <li>Linguistics (modal constructions in natural language)</li>
-        </ul>
-      `
+      content: `<h2>Modal Logic Systems</h2>
+
+<p>Modal logic extends classical propositional and predicate logic by introducing operators that express modality - concepts like necessity, possibility, knowledge, belief, time, and obligation.</p>
+
+<h3>Basic Modal Operators</h3>
+<p>The fundamental modal operators are:</p>
+<ul>
+  <li><strong>□ (Box)</strong> - Necessity operator: □φ means "φ is necessarily true"</li>
+  <li><strong>◇ (Diamond)</strong> - Possibility operator: ◇φ means "φ is possibly true"</li>
+</ul>
+
+<h3>Modal Logic K</h3>
+<p>The basic modal logic K is defined by the following axiom schema:</p>
+<p><strong>K:</strong> □(φ → ψ) → (□φ → □ψ)</p>
+
+<h3>Common Modal Systems</h3>
+<ul>
+  <li><strong>T:</strong> K + □φ → φ (reflexivity)</li>
+  <li><strong>S4:</strong> T + □φ → □□φ (transitivity)</li>
+  <li><strong>S5:</strong> S4 + ◇φ → □◇φ (symmetry)</li>
+</ul>
+
+<h3>Applications</h3>
+<p>Modal logic has numerous applications in:</p>
+<ul>
+  <li>Philosophy (metaphysical necessity)</li>
+  <li>Computer science (program verification)</li>
+  <li>Artificial intelligence (knowledge representation)</li>
+  <li>Linguistics (modal constructions in natural language)</li>
+</ul>`
     },
     {
       id: "temporal-logic",
       title: "Temporal Logic",
-      content: `
-        <h2>Temporal Logic Systems</h2>
-        
-        <p>Temporal logic allows reasoning about propositions qualified in terms of time. It provides a formal framework for describing and reasoning about temporal relationships.</p>
-        
-        <h3>Linear Temporal Logic (LTL)</h3>
-        <p>LTL extends propositional logic with temporal operators:</p>
-        <ul>
-          <li><strong>X (Next)</strong> - Xφ: φ is true in the next state</li>
-          <li><strong>F (Eventually)</strong> - Fφ: φ will be true at some future state</li>
-          <li><strong>G (Globally)</strong> - Gφ: φ is true in all future states</li>
-          <li><strong>U (Until)</strong> - φUψ: φ is true until ψ becomes true</li>
-        </ul>
-        
-        <h3>Branching Time Logic</h3>
-        <p>Computation Tree Logic (CTL) and CTL* handle branching time structures:</p>
-        <ul>
-          <li><strong>Path quantifiers:</strong> A (for all paths), E (exists a path)</li>
-          <li><strong>Combined operators:</strong> AF, EF, AG, EG, AU, EU</li>
-        </ul>
-        
-        <h3>Model Checking</h3>
-        <p>Temporal logic is fundamental to model checking, where we verify that a system model satisfies temporal properties:</p>
-        <ul>
-          <li>Safety properties: "bad things never happen"</li>
-          <li>Liveness properties: "good things eventually happen"</li>
-          <li>Fairness properties: "processes get fair access to resources"</li>
-        </ul>
-        
-        <h3>Applications in Computer Science</h3>
-        <ul>
-          <li>Hardware verification</li>
-          <li>Software model checking</li>
-          <li>Protocol verification</li>
-          <li>Real-time systems</li>
-        </ul>
-      `
+      content: `<h2>Temporal Logic Systems</h2>
+
+<p>Temporal logic allows reasoning about propositions qualified in terms of time. It provides a formal framework for describing and reasoning about temporal relationships.</p>
+
+<h3>Linear Temporal Logic (LTL)</h3>
+<p>LTL extends propositional logic with temporal operators:</p>
+<ul>
+  <li><strong>X (Next)</strong> - Xφ: φ is true in the next state</li>
+  <li><strong>F (Eventually)</strong> - Fφ: φ will be true at some future state</li>
+  <li><strong>G (Globally)</strong> - Gφ: φ is true in all future states</li>
+  <li><strong>U (Until)</strong> - φUψ: φ is true until ψ becomes true</li>
+</ul>
+
+<h3>Branching Time Logic</h3>
+<p>Computation Tree Logic (CTL) and CTL* handle branching time structures:</p>
+<ul>
+  <li><strong>Path quantifiers:</strong> A (for all paths), E (exists a path)</li>
+  <li><strong>Combined operators:</strong> AF, EF, AG, EG, AU, EU</li>
+</ul>
+
+<h3>Model Checking</h3>
+<p>Temporal logic is fundamental to model checking, where we verify that a system model satisfies temporal properties:</p>
+<ul>
+  <li>Safety properties: "bad things never happen"</li>
+  <li>Liveness properties: "good things eventually happen"</li>
+  <li>Fairness properties: "processes get fair access to resources"</li>
+</ul>
+
+<h3>Applications in Computer Science</h3>
+<ul>
+  <li>Hardware verification</li>
+  <li>Software model checking</li>
+  <li>Protocol verification</li>
+  <li>Real-time systems</li>
+</ul>`
     },
     {
       id: "higher-order-logic",
       title: "Higher-Order Logic",
-      content: `
-        <h2>Higher-Order Logic</h2>
-        
-        <p>Higher-order logic extends first-order logic by allowing quantification over predicates, functions, and sets, not just individuals.</p>
+      content: `<h2>Higher-Order Logic</h2>
+
+<p>Higher-order logic extends first-order logic by allowing quantification over predicates, functions, and sets, not just individuals.</p>
         
         <h3>Second-Order Logic</h3>
         <p>Second-order logic (SOL) allows quantification over sets and relations:</p>
@@ -136,10 +131,9 @@ export const bookContent: BookContent = {
     {
       id: "non-classical-logic",
       title: "Non-Classical Logic",
-      content: `
-        <h2>Non-Classical Logic Systems</h2>
-        
-        <p>Non-classical logics challenge or modify the principles of classical logic to handle reasoning in contexts where classical assumptions fail.</p>
+      content: `<h2>Non-Classical Logic Systems</h2>
+
+<p>Non-classical logics challenge or modify the principles of classical logic to handle reasoning in contexts where classical assumptions fail.</p>
         
         <h3>Many-Valued Logic</h3>
         <p>Extends beyond the binary true/false values:</p>
@@ -187,10 +181,9 @@ export const bookContent: BookContent = {
     {
       id: "proof-theory",
       title: "Advanced Proof Theory",
-      content: `
-        <h2>Advanced Proof Theory</h2>
-        
-        <p>Proof theory studies the structure and properties of mathematical proofs as formal objects, providing insights into the foundations of mathematics.</p>
+      content: `<h2>Advanced Proof Theory</h2>
+
+<p>Proof theory studies the structure and properties of mathematical proofs as formal objects, providing insights into the foundations of mathematics.</p>
         
         <h3>Sequent Calculus</h3>
         <p>Gentzen's sequent calculus provides a symmetric presentation of logic:</p>
@@ -237,10 +230,9 @@ export const bookContent: BookContent = {
     {
       id: "computational-logic",
       title: "Computational Logic",
-      content: `
-        <h2>Computational Logic Applications</h2>
-        
-        <p>Computational logic bridges formal logic and computer science, providing tools for automated reasoning and program verification.</p>
+      content: `<h2>Computational Logic Applications</h2>
+
+<p>Computational logic bridges formal logic and computer science, providing tools for automated reasoning and program verification.</p>
         
         <h3>Automated Theorem Proving</h3>
         <p>Mechanical methods for proving mathematical theorems:</p>
