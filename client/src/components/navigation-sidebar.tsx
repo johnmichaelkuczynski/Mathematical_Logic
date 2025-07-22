@@ -105,6 +105,35 @@ const createTableOfContents = (bookIndex: number = 0) => {
       { id: "tarski-undefinability", title: "Chapter 16: Tarski's Undefinability Theorem", level: 1 }
     ];
   }
+
+  if (bookIndex === 3) {
+    // Book 4: Metalogic
+    return [
+      { id: "model-theory", title: "Model Theory", level: 0 },
+      { id: "structures-interpretations", title: "Chapter 1: Structures and Interpretations", level: 1 },
+      { id: "elementary-equivalence", title: "Chapter 2: Elementary Equivalence", level: 1 },
+      { id: "lowenheim-skolem", title: "Chapter 3: Löwenheim-Skolem Theorems", level: 1 },
+      { id: "completeness-compactness", title: "Chapter 4: Completeness and Compactness", level: 1 },
+      
+      { id: "proof-theory", title: "Proof Theory", level: 0 },
+      { id: "sequent-calculus", title: "Chapter 5: Sequent Calculus", level: 1 },
+      { id: "cut-elimination", title: "Chapter 6: Cut Elimination", level: 1 },
+      { id: "normalization", title: "Chapter 7: Normalization", level: 1 },
+      { id: "consistency-proofs", title: "Chapter 8: Consistency Proofs", level: 1 },
+      
+      { id: "recursion-theory", title: "Recursion Theory", level: 0 },
+      { id: "recursive-functions", title: "Chapter 9: Recursive Functions", level: 1 },
+      { id: "turing-computability", title: "Chapter 10: Turing Computability", level: 1 },
+      { id: "undecidability", title: "Chapter 11: Undecidability", level: 1 },
+      { id: "recursively-enumerable", title: "Chapter 12: Recursively Enumerable Sets", level: 1 },
+      
+      { id: "godels-results", title: "Gödel's Results", level: 0 },
+      { id: "completeness-theorem", title: "Chapter 13: Completeness Theorem", level: 1 },
+      { id: "first-incompleteness", title: "Chapter 14: First Incompleteness Theorem", level: 1 },
+      { id: "second-incompleteness", title: "Chapter 15: Second Incompleteness Theorem", level: 1 },
+      { id: "tarski-undefinability", title: "Chapter 16: Tarski's Undefinability Theorem", level: 1 }
+    ];
+  }
   
   // Book 1: Mathematical Logic (original content)
   const tableOfContents: Array<{ id: string; title: string; level: number }> = [

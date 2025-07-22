@@ -8,7 +8,7 @@ export const bookContent: BookContent = {
     {
       id: "model-theory",
       title: "Model Theory",
-      content: `<h3>Chapter 1: Structures and Interpretations</h3>
+      content: `Chapter 1: Structures and Interpretations
 
 1.1 Introduction to Mathematical Structures
 
@@ -26,7 +26,7 @@ export const bookContent: BookContent = {
 
 Solutions to Chapter 1 Homework
 
-<h3>Chapter 2: Elementary Equivalence</h3>
+Chapter 2: Elementary Equivalence
 
 2.1 Introduction to Elementary Equivalence
 
@@ -46,7 +46,7 @@ Solutions to Chapter 1 Homework
 
 Solutions to Chapter 2 Homework
 
-<h3>Chapter 3: Löwenheim-Skolem Theorems</h3>
+Chapter 3: Löwenheim-Skolem Theorems
 
 3.1 Introduction
 
@@ -66,7 +66,7 @@ Solutions to Chapter 2 Homework
 
 Solutions to Chapter 3 Homework
 
-<h3>Chapter 4: Completeness and Compactness</h3>
+Chapter 4: Completeness and Compactness
 
 4.1 Introduction to Completeness
 
@@ -89,7 +89,7 @@ Solutions to Chapter 4 Homework`
     {
       id: "proof-theory",
       title: "Proof Theory",
-      content: `<h3>Chapter 5: Sequent Calculus</h3>
+      content: `Chapter 5: Sequent Calculus
 
 5.1 Introduction to Proof Theory
 
@@ -101,7 +101,7 @@ Solutions to Chapter 4 Homework`
 
 Solutions to Chapter 5 Homework
 
-<h3>Chapter 6: Cut Elimination</h3>
+Chapter 6: Cut Elimination
 
 6.1 Introduction to Cut Elimination
 
@@ -117,7 +117,7 @@ Solutions to Chapter 5 Homework
 
 Solutions to Chapter 6 Homework
 
-<h3>Chapter 7: Normalization</h3>
+Chapter 7: Normalization
 
 7.1 Introduction to Normalization
 
@@ -135,7 +135,7 @@ Solutions to Chapter 6 Homework
 
 Solutions to Chapter 7 Homework
 
-<h3>Chapter 8: Consistency Proofs</h3>
+Chapter 8: Consistency Proofs
 
 8.1 Introduction to Consistency Proofs
 
@@ -158,7 +158,7 @@ Solutions to Chapter 8 Homework`
     {
       id: "recursion-theory",
       title: "Recursion Theory",
-      content: `<h3>Chapter 9: Recursive Functions</h3>
+      content: `Chapter 9: Recursive Functions
 
 9.1 Introduction to Recursive Functions
 
@@ -178,7 +178,7 @@ Solutions to Chapter 8 Homework`
 
 Solutions to Chapter 9 Homework
 
-<h3>Chapter 10: Turing Computability</h3>
+Chapter 10: Turing Computability
 
 10.1 Introduction to Turing Machines
 
@@ -198,7 +198,7 @@ Solutions to Chapter 9 Homework
 
 Solutions to Chapter 10 Homework
 
-<h3>Chapter 11: Undecidability</h3>
+Chapter 11: Undecidability
 
 11.1 Introduction to Decidability
 
@@ -218,7 +218,7 @@ Solutions to Chapter 10 Homework
 
 Solutions to Chapter 11 Homework
 
-<h3>Chapter 12: Recursively Enumerable Sets</h3>
+Chapter 12: Recursively Enumerable Sets
 
 12.1 Introduction to Recursively Enumerable Sets
 
@@ -241,7 +241,7 @@ Solutions to Chapter 12 Homework`
     {
       id: "godels-results",
       title: "Gödel's Results",
-      content: `<h3>Chapter 13: Completeness Theorem</h3>
+      content: `Chapter 13: Completeness Theorem
 
 13.1 Introduction to Completeness
 
@@ -261,7 +261,7 @@ Solutions to Chapter 12 Homework`
 
 Solutions to Chapter 13 Homework
 
-<h3>Chapter 14: First Incompleteness Theorem</h3>
+Chapter 14: First Incompleteness Theorem
 
 14.1 Introduction to Incompleteness
 
@@ -281,7 +281,7 @@ Solutions to Chapter 13 Homework
 
 Solutions to Chapter 14 Homework
 
-<h3>Chapter 15: Second Incompleteness Theorem</h3>
+Chapter 15: Second Incompleteness Theorem
 
 15.1 Introduction to the Second Incompleteness Theorem
 
@@ -301,7 +301,7 @@ Solutions to Chapter 14 Homework
 
 Solutions to Chapter 15 Homework
 
-<h3>Chapter 16: Tarski's Undefinability Theorem</h3>
+Chapter 16: Tarski's Undefinability Theorem
 
 16.1 Introduction to Undefinability
 
