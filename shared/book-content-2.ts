@@ -8,15 +8,7 @@ export const bookContent: BookContent = {
     {
       id: "section-1",
       title: "Section 1",
-      content: `Logic
-
-Mathematical Logic Track
-
-Part 2
-
-Formal Languages and Computation
-
-Topics covered:
+      content: `Topics covered:
 
 - Formal Language Theory
 
