@@ -388,6 +388,40 @@ export default function LivingBook() {
             </div>
           </div>
         </TabsContent>
+
+        <TabsContent value="2" className="m-0">
+          <div className="flex max-w-none w-full main-content-with-bottom-bar">
+            {/* Navigation Sidebar - MOBILE FIX: Wider for readability, normal on desktop */}
+            <div className="w-20 md:w-60 flex-shrink-0">
+              <NavigationSidebar bookIndex={2} />
+            </div>
+
+            {/* Main Content Area - MOBILE FIX: Maximum space, normal on desktop */}
+            <main className="flex-1 max-w-none md:max-w-5xl px-1 md:px-4">
+              {/* Document Content */}
+              <DocumentContent 
+                bookIndex={2}
+                mathMode={mathMode}
+                onQuestionFromSelection={handleQuestionFromSelection}
+                onTextSelectedForChat={handleTextSelectedForChat}
+                onRewriteFromSelection={handleRewriteFromSelection}
+                onPassageDiscussion={handlePassageDiscussion}
+                onCreateStudyGuide={handleCreateStudyGuideFromSelection}
+                onTestMe={handleTestMeFromSelection}
+              />
+            </main>
+
+            {/* Chat Panel - MOBILE FIX: Very narrow on mobile, normal on desktop */}
+            <div className="w-4 md:w-96 flex-shrink-0">
+              <ChatInterface 
+                selectedModel={selectedModel} 
+                mathMode={mathMode}
+                selectedText={selectedTextForChat}
+                onSelectedTextUsed={() => setSelectedTextForChat("")}
+              />
+            </div>
+          </div>
+        </TabsContent>
       </Tabs>
 
       {/* Instruction Interface - Bottom Bar */}
