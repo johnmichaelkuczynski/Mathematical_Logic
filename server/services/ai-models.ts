@@ -36,12 +36,17 @@ function getModelDisplayName(model: AIModel): string {
 function getPaperContext(): string {
   const fullContent = getFullDocumentContent();
   
+  // Truncate content to prevent context length errors (max ~50,000 characters)
+  const truncatedContent = fullContent.length > 50000 
+    ? fullContent.substring(0, 50000) + "...\n\n[Content truncated for processing efficiency]"
+    : fullContent;
+  
   return `You are an AI assistant for a philosophical learning platform.
 
 The platform provides AI-powered analysis and discussion of philosophical texts and concepts. You can help users understand complex philosophical ideas, analyze arguments, and engage in thoughtful discussion.
 
 CURRENT DOCUMENT CONTENT:
-${fullContent}
+${truncatedContent}
 
 Answer questions about the current document, provide thoughtful analysis, and help users engage with the philosophical content. Focus on clarity, accuracy, and encouraging critical thinking.`;
 }
