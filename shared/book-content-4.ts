@@ -5,9 +5,9 @@ export const bookContent: BookContent = {
   author: "Zhi Systems",
   sections: [
     {
-      id: "section-1",
-      title: "Section 1",
-      content: `Chapter 1: Structures and Interpretations
+      id: "model-theory",
+      title: "Model Theory",
+      content: `<section id="structures-interpretations">Chapter 1: Structures and Interpretations
 
 1.1 Introduction to Mathematical Structures
 
@@ -24,8 +24,9 @@ export const bookContent: BookContent = {
 Homework: Structures and Interpretations
 
 Solutions to Chapter 1 Homework
+</section>
 
-Chapter 2: Elementary Equivalence
+<section id="elementary-equivalence">Chapter 2: Elementary Equivalence
 
 2.1 Introduction to Elementary Equivalence
 
@@ -44,8 +45,9 @@ Chapter 2: Elementary Equivalence
 Homework: Elementary Equivalence
 
 Solutions to Chapter 2 Homework
+</section>
 
-Chapter 3: Löwenheim-Skolem Theorems
+<section id="lowenheim-skolem">Chapter 3: Löwenheim-Skolem Theorems
 
 3.1 Introduction
 
@@ -64,8 +66,9 @@ Chapter 3: Löwenheim-Skolem Theorems
 Homework: Löwenheim-Skolem Theorems
 
 Solutions to Chapter 3 Homework
+</section>
 
-Chapter 4: Completeness and Compactness
+<section id="completeness-compactness">Chapter 4: Completeness and Compactness
 
 4.1 Introduction to Completeness
 
@@ -84,8 +87,12 @@ Chapter 4: Completeness and Compactness
 Homework: Completeness and Compactness
 
 Solutions to Chapter 4 Homework
-
-Chapter 5: Sequent Calculus
+</section>`
+    },
+    {
+      id: "proof-theory",
+      title: "Proof Theory", 
+      content: `<section id="sequent-calculus">Chapter 5: Sequent Calculus
 
 5.1 Introduction to Proof Theory
 
@@ -96,8 +103,9 @@ Chapter 5: Sequent Calculus
 Homework: Sequent Calculus
 
 Solutions to Chapter 5 Homework
+</section>
 
-Chapter 6: Cut Elimination
+<section id="cut-elimination">Chapter 6: Cut Elimination
 
 6.1 Introduction to Cut Elimination
 
@@ -112,8 +120,9 @@ Chapter 6: Cut Elimination
 Homework: Cut Elimination
 
 Solutions to Chapter 6 Homework
+</section>
 
-Chapter 7: Normalization
+<section id="normalization">Chapter 7: Normalization
 
 7.1 Introduction to Normalization
 
@@ -130,8 +139,9 @@ Chapter 7: Normalization
 Homework: Normalization
 
 Solutions to Chapter 7 Homework
+</section>
 
-Chapter 8: Consistency Proofs
+<section id="consistency-proofs">Chapter 8: Consistency Proofs
 
 8.1 Introduction to Consistency Proofs
 
@@ -150,8 +160,12 @@ Chapter 8: Consistency Proofs
 Homework: Consistency Proofs
 
 Solutions to Chapter 8 Homework
-
-Chapter 9: Recursive Functions
+</section>`
+    },
+    {
+      id: "recursion-theory",
+      title: "Recursion Theory",
+      content: `<section id="recursive-functions">Chapter 9: Recursive Functions
 
 9.1 Introduction to Recursive Functions
 
@@ -170,8 +184,9 @@ Chapter 9: Recursive Functions
 Homework: Recursive Functions
 
 Solutions to Chapter 9 Homework
+</section>
 
-Chapter 10: Turing Computability
+<section id="turing-computability">Chapter 10: Turing Computability
 
 10.1 Introduction to Turing Machines
 
@@ -190,8 +205,9 @@ Chapter 10: Turing Computability
 Homework: Turing Computability
 
 Solutions to Chapter 10 Homework
+</section>
 
-Chapter 11: Undecidability
+<section id="undecidability">Chapter 11: Undecidability
 
 11.1 Introduction to Decidability
 
@@ -210,8 +226,9 @@ Chapter 11: Undecidability
 Homework: Undecidability
 
 Solutions to Chapter 11 Homework
+</section>
 
-Chapter 12: Recursively Enumerable Sets
+<section id="recursively-enumerable">Chapter 12: Recursively Enumerable Sets
 
 12.1 Introduction to Recursively Enumerable Sets
 
@@ -230,8 +247,12 @@ Chapter 12: Recursively Enumerable Sets
 Homework: Recursively Enumerable Sets
 
 Solutions to Chapter 12 Homework
-
-Chapter 13: Completeness Theorem
+</section>`
+    },
+    {
+      id: "godels-results", 
+      title: "Gödel's Results",
+      content: `<section id="completeness-theorem">Chapter 13: Completeness Theorem
 
 13.1 Introduction to Completeness
 
@@ -250,8 +271,9 @@ Chapter 13: Completeness Theorem
 Homework: Completeness Theorem
 
 Solutions to Chapter 13 Homework
+</section>
 
-Chapter 14: First Incompleteness Theorem
+<section id="first-incompleteness">Chapter 14: First Incompleteness Theorem
 
 14.1 Introduction to Incompleteness
 
@@ -270,8 +292,9 @@ Chapter 14: First Incompleteness Theorem
 Homework: First Incompleteness Theorem
 
 Solutions to Chapter 14 Homework
+</section>
 
-Chapter 15: Second Incompleteness Theorem
+<section id="second-incompleteness">Chapter 15: Second Incompleteness Theorem
 
 15.1 Introduction to the Second Incompleteness Theorem
 
@@ -290,8 +313,9 @@ Chapter 15: Second Incompleteness Theorem
 Homework: Second Incompleteness Theorem
 
 Solutions to Chapter 15 Homework
+</section>
 
-Chapter 16: Tarski's Undefinability Theorem
+<section id="tarski-undefinability">Chapter 16: Tarski's Undefinability Theorem
 
 16.1 Introduction to Undefinability
 
@@ -309,7 +333,8 @@ Chapter 16: Tarski's Undefinability Theorem
 
 Homework: Tarski's Undefinability Theorem
 
-Solutions to Chapter 16 Homework`
+Solutions to Chapter 16 Homework
+</section>`
     }
   ]
 };
