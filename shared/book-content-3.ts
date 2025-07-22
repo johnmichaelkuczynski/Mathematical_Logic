@@ -1,51 +1,64 @@
+import { BookContent } from './book-content';
+
 export const bookContent: BookContent = {
-  title: "Advanced Logical Systems",
+  title: "Mathematical Logic - Book 3",
+  subtitle: "Advanced Logical Systems", 
   author: "Zhi Systems",
   sections: [
     {
-      id: "section-1",
-      title: "Section 1",
-      
+      id: "modal-logic",
+      title: "Modal Logic",
+      content: `
 
---- Part 1 ---
 
- Modal Logic
 
---- Chapter 1 ---
 
- Possible Worlds Semantics
 
-Homework Problems
 
-Solutions
 
---- Chapter 2 ---
-
- Different Modal Systems (K, T, S4, S5)
+Chapter 1: Possible Worlds Semantics
 
 Homework Problems
 
 Solutions
 
---- Chapter 3 ---
 
- Temporal Logic
+
+<section id="chapter-2-modal-systems">--- Chapter 2 ---
+
+ Different Modal Systems (K, T, S4, S5)</section>
+
+Homework Problems
+
+Solutions
+
+
+
+<section id="chapter-3-temporal">--- Chapter 3 ---
+
+ Temporal Logic</section>
 
 Homework Problems
 
 Solutions
 
---- Chapter 4 ---
 
- Epistemic Logic
+
+<section id="chapter-4-epistemic">--- Chapter 4 ---
+
+ Epistemic Logic</section>
 
 Homework Problems
 
 Solutions
+
+
 
 --- Part 2 ---
 
  Non-Classical Logics
+
+
 
 --- Chapter 5 ---
 
@@ -55,6 +68,8 @@ Homework Problems
 
 Solutions
 
+
+
 --- Chapter 6 ---
 
  Fuzzy Logic
@@ -62,6 +77,8 @@ Solutions
 Homework Problems
 
 Solutions
+
+
 
 --- Chapter 7 ---
 
@@ -71,25 +88,33 @@ Homework Problems
 
 Solutions
 
---- Chapter 8 ---
 
- Linear Logic
+
+<section id="chapter-8-linear">--- Chapter 8 ---
+
+ Linear Logic</section>
+
+Homework Problems
+
+Solutions
+
+
+
+<section id="chapter-9-relevance">--- Chapter 9 ---
+
+ Relevance Logic</section>
 
 Homework Problems
 
 Solutions
 
---- Chapter 9 ---
 
- Relevance Logic
-
-Homework Problems
-
-Solutions
 
 --- Part 1 ---
 
  Modal Logic
+
+
 
 --- Chapter 1 ---
 
@@ -309,6 +334,8 @@ Solutions
 
  d) M,w₂ ⊨ □◇p is true (since ◇p is true at both worlds)
 
+
+
 --- Chapter 2 ---
 
  Different Modal Systems (K, T, S4, S5)
@@ -383,12 +410,9 @@ Modal logic systems differ in the properties they attribute to the accessibility
 
 - Valid in frames where R is:
 
- 1. Reflexive: ∀w(R(w,w))`
-    },
-    {
-      id: "section-2",
-      title: "Section 2",
-      content: `2. Transitive: ∀w₁,w₂,w₃(R(w₁,w₂) ∧ R(w₂,w₃) → R(w₁,w₃))
+ 1. Reflexive: ∀w(R(w,w))
+
+ 2. Transitive: ∀w₁,w₂,w₃(R(w₁,w₂) ∧ R(w₂,w₃) → R(w₁,w₃))
 
  System S5: The Logic of Possible Worlds
 
@@ -568,11 +592,12 @@ Solutions
 
  p, ¬p, □p, ¬□p, ◇p, ¬◇p, □¬p, ¬□¬p,
 
- ◇¬p, ¬◇¬p, p∧□p, p∧◇p, ¬p∧□p, ¬p∧◇p
-
---- Chapter 3 ---
-
- Temporal Logic
+ ◇¬p, ¬◇¬p, p∧□p, p∧◇p, ¬p∧□p, ¬p∧◇p`
+    },
+    {
+      id: "temporal-logic", 
+      title: "Temporal Logic",
+      content: `Temporal Logic
 
  Introduction
 
@@ -730,21 +755,21 @@ Homework Problems
 
 4. Consider a mutual exclusion system with two processes. Express the following properties:
 
- a) The processes are never in their critical'
- },
- {
- id: "section-2",
- title: "Section 2",
- content: 'sections simultaneously
+ a) The processes are never in their critical`
+    },
+    {
+      id: "section-2",
+      title: "Section 2",
+      content: `sections simultaneously
 
  b) If a process requests access, it will eventually receive it
 
- c) At most one process can be in its critical'
- },
- {
- id: "section-3",
- title: "Section 3",
- content: 'section at any time
+ c) At most one process can be in its critical`
+    },
+    {
+      id: "section-3",
+      title: "Section 3",
+      content: `section at any time
 
  d) The system is deadlock-free
 
@@ -818,12 +843,9 @@ Solutions
 
  a) AG¬(crit₁ ∧ crit₂)
 
- b) AG(request₁ → AF crit₁)`
-    },
-    {
-      id: "section-3",
-      title: "Section 3",
-      content: `c) AG(crit₁ → (¬crit₂ W ¬crit₁))
+ b) AG(request₁ → AF crit₁)
+
+ c) AG(crit₁ → (¬crit₂ W ¬crit₁))
 
  d) AG(EF(crit₁ ∨ crit₂))
 
@@ -851,11 +873,12 @@ Solutions
 
  - GFp requires p infinitely often
 
- - FG¬p requires p to eventually become permanently false
-
---- Chapter 4 ---
-
- Epistemic Logic
+ - FG¬p requires p to eventually become permanently false`
+    },
+    {
+      id: "higher-order-logic",
+      title: "Higher-Order Logic", 
+      content: `Epistemic Logic
 
  Introduction
 
@@ -1123,17 +1146,12 @@ Solutions
 
  c) K_Charlie(received_Bob ∧ K_Alice(received_Bob))
 
- d) C{Alice,Bob,Charlie}(received_Bob)
-
-xxx 
-
---- Part 2 ---
-
- Non-Classical Logics
-
---- Chapter 5 ---
-
- Many-Valued Logics
+ d) C{Alice,Bob,Charlie}(received_Bob)`
+    },
+    {
+      id: "non-classical-logic",
+      title: "Non-Classical Logic", 
+      content: `Non-Classical Logics - Many-Valued Logics
 
  Introduction
 
@@ -1307,12 +1325,9 @@ Homework Problems
 
  c) p → (q → p) when p = 0, q = ½
 
- d) (p → q) ∧ (q → r) → (p → r) when p = 1, q = ½, r = 0`
-    },
-    {
-      id: "section-4",
-      title: "Section 4",
-      content: `2. Prove that the following properties hold in Gödel many-valued logic:
+ d) (p → q) ∧ (q → r) → (p → r) when p = 1, q = ½, r = 0
+
+2. Prove that the following properties hold in Gödel many-valued logic:
 
  a) p → (q → p)
 
@@ -1502,11 +1517,12 @@ Solutions
 
  F R R R R R
 
- U R W C F U
-
---- Chapter 6 ---
-
- Fuzzy Logic
+ U R W C F U`
+    },
+    {
+      id: "proof-theory",
+      title: "Advanced Proof Theory",
+      content: `Fuzzy Logic
 
  Introduction
 
@@ -1538,12 +1554,12 @@ Properties:
 
 2. Union: μₐ∪ᵦ(x) = max(μₐ(x), μᵦ(x))
 
-3. Inter'
- },
- {
- id: "section-4",
- title: "Section 4",
- content: 'section: μₐ∩ᵦ(x) = min(μₐ(x), μᵦ(x))
+3. Inter`
+    },
+    {
+      id: "section-4",
+      title: "Section 4",
+      content: `section: μₐ∩ᵦ(x) = min(μₐ(x), μᵦ(x))
 
  T-Norms and T-Conorms
 
@@ -1887,12 +1903,9 @@ Solutions
 
  Therefore T_L ≤ T_P ≤ T_M
 
-5. Restaurant fuzzy system:`
-    },
-    {
-      id: "section-5",
-      title: "Section 5",
-      content: `a) Rule strengths:
+5. Restaurant fuzzy system:
+
+ a) Rule strengths:
 
  Rule 1: min(0.8, 0.9) = 0.8
 
@@ -1910,11 +1923,12 @@ Solutions
 
  d) Mean of maxima:
 
- MoM ≈ 20% tip 
-
---- Chapter 7 ---
-
- Intuitionistic Logic
+ MoM ≈ 20% tip`
+    },
+    {
+      id: "computational-logic",
+      title: "Computational Logic",
+      content: `Intuitionistic Logic
 
  Introduction
 
@@ -2314,6 +2328,8 @@ Solutions
 
  - Classical: Unrestricted use
 
+
+
 --- Chapter 8 ---
 
  Linear Logic
@@ -2496,12 +2512,9 @@ Homework Problems
 
 1. Prove the following sequents in linear logic:
 
- a) A ⊗ B ⊢ B ⊗ A`
-    },
-    {
-      id: "section-6",
-      title: "Section 6",
-      content: `b) A ⊸ B, B ⊸ C ⊢ A ⊸ C
+ a) A ⊗ B ⊢ B ⊗ A
+
+ b) A ⊸ B, B ⊸ C ⊢ A ⊸ C
 
  c) !(A & B) ⊢ !A ⊗ !B
 
@@ -2656,6 +2669,8 @@ Solutions
  - MALL: Adds choice mechanisms
 
  - Expressivity: MALL strictly more expressive
+
+
 
 --- Chapter 9 ---
 
@@ -3017,10 +3032,8 @@ Solutions
 
  - Proper temporal ordering
 
- * Relevance logic'
- }
- ]
-};`
+ * Relevance logic`
     }
   ]
 };
+    
