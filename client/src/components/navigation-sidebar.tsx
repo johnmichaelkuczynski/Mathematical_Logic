@@ -260,6 +260,24 @@ export default function NavigationSidebar({ bookIndex = 0 }: NavigationSidebarPr
         "structural-induction": "Lecture: Structural Induction - Reasoning About Recursive Structures",
         "answer-key-19": "Answer Key: Structural Induction",
         
+        // Book 2: Formal Languages and Computation - Point to actual content sections
+        "formal-language-theory": "Formal Language Theory",
+        "regular-languages": "Lecture 1: Regular Languages",
+        "regular-expressions": "Regular Expressions",
+        "finite-automata": "Finite Automata",
+        "homework-regular": "Homework: Regular Languages",
+        "context-free-languages": "Context-free Languages",
+        "context-free-grammars": "Context-free Grammars",
+        "pushdown-automata": "Pushdown Automata",
+        "parsing-trees": "Parsing and Parse Trees",
+        "homework-context-free": "Homework: Context-free Languages",
+        "automata-theory": "Automata Theory",
+        "finite-automata-theory": "Finite Automata Theory",
+        "pushdown-automata-theory": "Pushdown Automata Theory",
+        "turing-machines": "Turing Machines",
+        "decidability": "Decidability and Complexity",
+        "homework-automata": "Homework: Automata Theory",
+        
         // Book 4: Metalogic - Point to actual chapter content, not table of contents
         "model-theory": "--- Part 1 ---",
         "structures-interpretations": ": Structures and Interpretations",
