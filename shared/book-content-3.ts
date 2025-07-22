@@ -24,19 +24,9 @@ Solutions
 
 
 
---- Chapter 2 ---
+<section id="chapter-2-modal-systems">--- Chapter 2 ---
 
- Different Modal Systems (K, T, S4, S5)
-
-Homework Problems
-
-Solutions
-
-
-
---- Chapter 3 ---
-
- Temporal Logic
+ Different Modal Systems (K, T, S4, S5)</section>
 
 Homework Problems
 
@@ -44,9 +34,19 @@ Solutions
 
 
 
---- Chapter 4 ---
+<section id="chapter-3-temporal">--- Chapter 3 ---
 
- Epistemic Logic
+ Temporal Logic</section>
+
+Homework Problems
+
+Solutions
+
+
+
+<section id="chapter-4-epistemic">--- Chapter 4 ---
+
+ Epistemic Logic</section>
 
 Homework Problems
 
@@ -90,9 +90,9 @@ Solutions
 
 
 
---- Chapter 8 ---
+<section id="chapter-8-linear">--- Chapter 8 ---
 
- Linear Logic
+ Linear Logic</section>
 
 Homework Problems
 
@@ -100,9 +100,9 @@ Solutions
 
 
 
---- Chapter 9 ---
+<section id="chapter-9-relevance">--- Chapter 9 ---
 
- Relevance Logic
+ Relevance Logic</section>
 
 Homework Problems
 
