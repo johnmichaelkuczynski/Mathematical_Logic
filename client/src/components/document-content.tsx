@@ -12,7 +12,6 @@ import { Copy, Lock } from "lucide-react";
 interface DocumentContentProps {
   bookIndex?: number;
   mathMode?: boolean;
-  onQuestionFromSelection?: (question: string) => void;
   onTextSelectedForChat?: (text: string) => void;
   onRewriteFromSelection?: (text: string) => void;
   onPassageDiscussion?: (text: string) => void;
@@ -23,7 +22,6 @@ interface DocumentContentProps {
 export default function DocumentContent({ 
   bookIndex = 0,
   mathMode = true, 
-  onQuestionFromSelection, 
   onTextSelectedForChat, 
   onRewriteFromSelection, 
   onPassageDiscussion, 
