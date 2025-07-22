@@ -2,7 +2,7 @@ import { BookContent } from './book-content';
 
 export const bookContent: BookContent = {
   title: "Mathematical Logic - Book 2",
-  subtitle: "Formal Languages and Computation",
+  subtitle: "Formal Languages and Computation", 
   author: "Zhi Systems",
   sections: [
     {
@@ -5765,8 +5765,6 @@ Part C (30 points):
 
 Course 3 The Lambda Calculus 
 
-Xxx
-
  Lecture 1: Untyped Lambda Calculus
 
 1. Introduction to Lambda Calculus
@@ -9033,8 +9031,6 @@ Part C (30 points):
 
 - Practical considerations: 5 points
 
-xxx
-
 - Lambda Calculus
 
  * Untyped lambda calculus
@@ -9043,9 +9039,7 @@ xxx
 
  * Church-Rosser theorem
 
- * Relationship to computation
-
-Xxx`
+ * Relationship to computation`
     }
   ]
 };
