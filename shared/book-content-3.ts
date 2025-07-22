@@ -10,15 +10,7 @@ export const bookContent: BookContent = {
       title: "Modal Logic",
       content: `<h2>Advanced Logical Systems</h2>
 
-
-
---- Part 1 ---
-
- Modal Logic
-
-
-
---- Chapter 1 ---
+<h3>Chapter 1: Possible Worlds Semantics</h3>
 
  Possible Worlds Semantics
 
