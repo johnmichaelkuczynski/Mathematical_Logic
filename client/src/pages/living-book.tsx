@@ -19,7 +19,7 @@ import PaymentModal from "@/components/payment-modal";
 
 
 import { initializeMathRenderer } from "@/lib/math-renderer";
-import { allBooks, bookContent, bookContent2, getFullDocumentContent } from "@shared/book-content";
+import { allBooks, getFullDocumentContent } from "@shared/all-books";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from "@/hooks/use-auth";
 import type { AIModel } from "@shared/schema";

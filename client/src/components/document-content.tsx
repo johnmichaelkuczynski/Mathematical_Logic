@@ -6,7 +6,7 @@ import { useTextSelection } from "@/hooks/use-text-selection";
 import SelectionToolbar from "@/components/selection-toolbar";
 import ChunkingModal from "@/components/chunking-modal";
 
-import { allBooks } from "@shared/book-content";
+import { allBooks } from "@shared/all-books";
 import { Copy, Lock } from "lucide-react";
 
 interface DocumentContentProps {

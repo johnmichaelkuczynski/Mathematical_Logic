@@ -1,1 +1,4 @@
-export { bookContent as paperContent } from "@shared/book-content";
+export { allBooks } from "@shared/all-books";
+// Export first book as paperContent for backwards compatibility
+import { allBooks } from "@shared/all-books";
+export const paperContent = allBooks[0];

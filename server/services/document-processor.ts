@@ -1,4 +1,4 @@
-import { bookContent as paperContent } from "@shared/book-content";
+import { allBooks } from "@shared/all-books";
 
 export interface DocumentSection {
   id: string;
@@ -7,14 +7,14 @@ export interface DocumentSection {
   level: number;
 }
 
-export function extractDocumentSections(): DocumentSection[] {
-  return paperContent.sections.map((section: any) => ({
+export function extractDocumentSections(bookIndex: number = 0): DocumentSection[] {
+  return allBooks[bookIndex].sections.map((section: any) => ({
     ...section,
     level: 1
   }));
 }
 
-export function getFullDocumentContent(): string {
-  const sections = extractDocumentSections();
+export function getFullDocumentContent(bookIndex: number = 0): string {
+  const sections = extractDocumentSections(bookIndex);
   return sections.map(section => `${section.title}\n\n${section.content}`).join('\n\n');
 }

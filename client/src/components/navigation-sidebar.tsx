@@ -1,5 +1,5 @@
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { allBooks } from "@shared/book-content";
+import { allBooks } from "@shared/all-books";
 
 interface NavigationSidebarProps {
   bookIndex?: number;
