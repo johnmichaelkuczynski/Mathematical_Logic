@@ -10,6 +10,11 @@ export const bookContent: BookContent = {
       title: "Section 1",
       content: `Logic
 
+Mathematical Logic Track
+
+Part 2
+
+Formal Languages and Computation
 
 Topics covered:
 
@@ -279,9 +284,12 @@ For example:
 
  The Pumping Lemma: Understanding Limitations
 
-Not every pattern we might want to recognize is a regular language. The pumping lemma helps us prove this. Here's an intuitive way to think about it:
-
-Imagine a DFA reading a very long string. Since it has finite memory (states), it must eventually start repeating states. This means that certain parts of the input can be "pumped" - repeated any number of times - while still producing a valid string.
+Not every pattern we might want to recognize is a regular language. The pumping lemma helps us prove this. Here's an intuitive way to think about it:`
+    },
+    {
+      id: "section-2",
+      title: "Section 2",
+      content: `Imagine a DFA reading a very long string. Since it has finite memory (states), it must eventually start repeating states. This means that certain parts of the input can be "pumped" - repeated any number of times - while still producing a valid string.
 
 For example, the language {aⁿbⁿ | n ≥ 0} (equal numbers of a's and b's) is not regular because it would require infinite memory to count and compare the numbers of a's and b's.
 
@@ -387,12 +395,7 @@ Understanding regular languages isn't just about learning the theory - it's abou
 
  a) Union
 
- b) Inter`
-    },
-    {
-      id: "section-2",
-      title: "Section 2",
-      content: `section
+ b) Intersection
 
  Given: L₁ = "strings with even length" and L₂ = "strings ending in a"
 
@@ -582,12 +585,7 @@ Proof that L = {aⁿbⁿcⁿ | n ≥ 0} is not regular:
 
 - Union construction using product construction
 
-- Inter`
-    },
-    {
-      id: "section-3",
-      title: "Section 3",
-      content: `section construction using product construction
+- Intersection construction using product construction
 
 Including state tables and transition diagrams]
 
@@ -641,9 +639,12 @@ Including state tables and transition diagrams]
 
  Lecture 2: Context-free Languages
 
- 1. Beyond Regular Languages: The Need for Context
-
-Imagine you're writing a program to check if a piece of code has properly matched parentheses. You need to verify that every opening parenthesis '(' has a matching closing parenthesis ')', and they're properly nested - like in "(()())" but not in "(()" or ")(".
+ 1. Beyond Regular Languages: The Need for Context`
+    },
+    {
+      id: "section-3",
+      title: "Section 3",
+      content: `Imagine you're writing a program to check if a piece of code has properly matched parentheses. You need to verify that every opening parenthesis '(' has a matching closing parenthesis ')', and they're properly nested - like in "(()())" but not in "(()" or ")(".
 
 If you tried to solve this with regular languages, you'd quickly run into a problem. Why? Because you need to "remember" how many opening parentheses you've seen to match them with closing ones. This kind of "counting" or "memory" requirement is beyond what regular languages can handle.
 
@@ -813,9 +814,7 @@ CFLs are closed under many operations:
 
 However, unlike regular languages, they are NOT closed under:
 
-- Inter
-
-section
+- Intersection
 
 - Complement
 
@@ -865,14 +864,7 @@ Nested tags in formats like XML and HTML are naturally context-free:
 
  <chapter>
 
- <
-
-section>...</`
-    },
-    {
-      id: "section-4",
-      title: "Section 4",
-      content: `section>
+ <section>...</section>
 
  </chapter>
 
@@ -952,9 +944,12 @@ Homework Assignment 2: Context-free Languages
 
 3. (20 points) Design pushdown automata (with clear explanations) for:
 
- a) {a^nb^n | n ≥ 0}
-
- b) {w | w contains an equal number of a's and b's}
+ a) {a^nb^n | n ≥ 0}`
+    },
+    {
+      id: "section-4",
+      title: "Section 4",
+      content: `b) {w | w contains an equal number of a's and b's}
 
  c) {wcw^R | w ∈ {a,b}*} (w followed by c followed by w reversed)
 
@@ -1192,20 +1187,13 @@ a) L ∩ {a^mb^k | k ≥ m} is context-free (5pts)
 
 Proof:
 
-The inter
-
-section is exactly L, since for any string a^nb^n:
+The intersection is exactly L, since for any string a^nb^n:
 
 - It's in L
 
 - n = n, so k ≥ m is satisfied
 
-Therefore, the inter`
-    },
-    {
-      id: "section-5",
-      title: "Section 5",
-      content: `section is context-free.
+Therefore, the intersection is context-free.
 
 [Solution for part b]
 
@@ -1357,9 +1345,12 @@ Imagine you have a tape with the input string "aaabbbccc", and you want to verif
 
 3. Mark symbols as they're counted to avoid counting them twice
 
-4. Accept if all counts match and all symbols are used
-
-The key difference from a pushdown automaton is that the LBA can move both left and right on its tape and modify what's written there, but it can't use more space than it started with.
+4. Accept if all counts match and all symbols are used`
+    },
+    {
+      id: "section-5",
+      title: "Section 5",
+      content: `The key difference from a pushdown automaton is that the LBA can move both left and right on its tape and modify what's written there, but it can't use more space than it started with.
 
  4. Properties of Context-sensitive Languages
 
@@ -1369,12 +1360,7 @@ CSLs have very robust closure properties. They are closed under:
 
 - Union
 
-- Inter`
-    },
-    {
-      id: "section-6",
-      title: "Section 6",
-      content: `section
+- Intersection
 
 - Concatenation
 
@@ -1772,9 +1758,12 @@ This grammar generates {a^nb^nc | n ≥ 1} because:
 
  Part B: Linear Bounded Automata (35 points)
 
- Question 3 (20 points)
-
-a) LBA for {a^nb^nc^n | n ≥ 1} (10pts)
+ Question 3 (20 points)`
+    },
+    {
+      id: "section-6",
+      title: "Section 6",
+      content: `a) LBA for {a^nb^nc^n | n ≥ 1} (10pts)
 
 States: {q₀, q₁, q₂, q₃, q₄, q_accept, q_reject}
 
@@ -2110,12 +2099,7 @@ Examples in each class:
 
  Construction Techniques
 
-1. Union and Inter`
-    },
-    {
-      id: "section-7",
-      title: "Section 7",
-      content: `section
+1. Union and Intersection
 
  '''
 
@@ -2187,9 +2171,12 @@ def might_halt(x):
 
  return False
 
-'''
-
-Perfect analysis is impossible (halting problem), but we can:
+'''`
+    },
+    {
+      id: "section-7",
+      title: "Section 7",
+      content: `Perfect analysis is impossible (halting problem), but we can:
 
 1. Give approximate answers
 
@@ -2619,9 +2606,12 @@ b) Universal TM Simulation:
 
 - Theoretical accuracy: 15 points
 
-- Proof clarity: 10 points
-
-- Technical completeness: 5 points
+- Proof clarity: 10 points`
+    },
+    {
+      id: "section-8",
+      title: "Section 8",
+      content: `- Technical completeness: 5 points
 
  Additional Notes:
 
@@ -2719,12 +2709,7 @@ Key characteristics:
 
 - Can handle nested structures
 
-- Not closed under inter`
-    },
-    {
-      id: "section-8",
-      title: "Section 8",
-      content: `section
+- Not closed under intersection
 
 Real-world examples:
 
@@ -2858,9 +2843,7 @@ Operation | Regular | Context-Free | Context-Sensitive | RE
 
 Union | Yes | Yes | Yes | Yes
 
-Inter
-
-section | Yes | No | Yes | Yes
+Intersection | Yes | No | Yes | Yes
 
 Complement | Yes | No | Yes | No
 
@@ -3090,9 +3073,12 @@ As we've seen through our course, these concepts aren't just theoretical - they 
 
  e) {w | w contains equal numbers of 0's and 1's}
 
-2. (15 points) For each of the following statements about the Chomsky Hierarchy, state whether it is true or false and provide a proof or counterexample:
-
- a) If L₁ and L₂ are context-free languages, then L₁ ∩ L₂ is always context-free
+2. (15 points) For each of the following statements about the Chomsky Hierarchy, state whether it is true or false and provide a proof or counterexample:`
+    },
+    {
+      id: "section-9",
+      title: "Section 9",
+      content: `a) If L₁ and L₂ are context-free languages, then L₁ ∩ L₂ is always context-free
 
  b) Every regular language is context-free
 
@@ -3100,12 +3086,7 @@ As we've seen through our course, these concepts aren't just theoretical - they 
 
  d) If L is context-free, then {ww | w ∈ L} is context-free
 
- e) The inter`
-    },
-    {
-      id: "section-9",
-      title: "Section 9",
-      content: `section of a regular language and a context-free language is always context-free
+ e) The intersection of a regular language and a context-free language is always context-free
 
  Part B: Language Analysis and Construction (35 points)
 
@@ -3233,12 +3214,7 @@ a) False (3 points)
 
 - Counterexample: L₁ = {a^nb^n} and L₂ = {b^na^n}
 
-- Their inter`
-    },
-    {
-      id: "section-10",
-      title: "Section 10",
-      content: `section is {a^nb^n | n = 0}
+- Their intersection is {a^nb^n | n = 0}
 
 - Can prove non-context-free using pumping lemma
 
@@ -3544,9 +3520,12 @@ q₀ | 1 | q₀
 
 q₀ | 0 | q₁
 
-q₁ | 0 | q₁ (Reject - not in accepting state)
-
-'''
+q₁ | 0 | q₁ (Reject - not in accepting state)`
+    },
+    {
+      id: "section-10",
+      title: "Section 10",
+      content: `'''
 
 5. Designing Finite Automata
 
@@ -3706,12 +3685,7 @@ Regular Languages:
 
  * Union
 
- * Inter`
-    },
-    {
-      id: "section-11",
-      title: "Section 11",
-      content: `section
+ * Intersection
 
  * Concatenation
 
@@ -4017,9 +3991,12 @@ Subset Construction:
 
 [Complete subset construction steps]
 
-Minimization:
-
-[Steps for minimizing the resulting DFA]
+Minimization:`
+    },
+    {
+      id: "section-11",
+      title: "Section 11",
+      content: `[Steps for minimizing the resulting DFA]
 
 [Similar solution for part b]
 
@@ -4519,9 +4496,12 @@ Next lecture, we'll explore Turing machines, which remove the last-in-first-out 
 
  Homework Assignment 2: Pushdown Automata
 
- Part A: PDA Construction and Analysis (35 points)
-
-1. (20 points) Design pushdown automata (with clear state diagrams and transition functions) for each of the following languages. For each PDA:
+ Part A: PDA Construction and Analysis (35 points)`
+    },
+    {
+      id: "section-12",
+      title: "Section 12",
+      content: `1. (20 points) Design pushdown automata (with clear state diagrams and transition functions) for each of the following languages. For each PDA:
 
  - Show the formal 7-tuple (Q, Σ, Γ, δ, q₀, Z₀, F)
 
@@ -4955,9 +4935,12 @@ Unlike our previous models, a Turing machine has:
 
 - Finite control unit (states)
 
-Formally, a Turing machine is a 7-tuple (Q, Σ, Γ, δ, q₀, q_accept, q_reject) where:
-
-- Q is a finite set of states
+Formally, a Turing machine is a 7-tuple (Q, Σ, Γ, δ, q₀, q_accept, q_reject) where:`
+    },
+    {
+      id: "section-13",
+      title: "Section 13",
+      content: `- Q is a finite set of states
 
 - Σ is the input alphabet (not including blank symbol □)
 
@@ -5499,9 +5482,12 @@ Grading Criteria:
 
 - Completeness of solutions (15%)
 
-- Presentation and organization (10%)
-
- Answer Key: Turing Machines Homework
+- Presentation and organization (10%)`
+    },
+    {
+      id: "section-14",
+      title: "Section 14",
+      content: `Answer Key: Turing Machines Homework
 
  Part A: Turing Machine Construction (35 points)
 
@@ -6117,9 +6103,12 @@ def substitute(term, var, replacement):
 
 '''
 
-10. Applications in Programming Languages
-
-Lambda calculus concepts in modern languages:
+10. Applications in Programming Languages`
+    },
+    {
+      id: "section-15",
+      title: "Section 15",
+      content: `Lambda calculus concepts in modern languages:
 
 JavaScript:
 
@@ -6621,9 +6610,12 @@ Nat // natural numbers
 
 Function Types:
 
-'''
-
-A → B // functions from type A to type B
+'''`
+    },
+    {
+      id: "section-16",
+      title: "Section 16",
+      content: `A → B // functions from type A to type B
 
 '''
 
@@ -7239,9 +7231,12 @@ Most general type: (α→β)∧(β→γ)→α→γ
 
 [Similar detailed solutions for b, c, d, e]
 
- Question 2 (15 points)
-
-a) λx:Bool.if x then 1 else 0 : Bool → Nat (3 points)
+ Question 2 (15 points)`
+    },
+    {
+      id: "section-17",
+      title: "Section 17",
+      content: `a) λx:Bool.if x then 1 else 0 : Bool → Nat (3 points)
 
 This types correctly. Verification:
 
@@ -7885,9 +7880,12 @@ c) Let M = (λx.x(x(λy.y)))((λz.z)a)
 
 a) If M has a normal form, then all reduction sequences starting from M must terminate.
 
-b) If M →* N₁ and M →* N₂, and both N₁ and N₂ are in normal form, then N₁ = N₂.
-
-c) If M →* N and N is in normal form, then any reduction strategy will eventually reach N.
+b) If M →* N₁ and M →* N₂, and both N₁ and N₂ are in normal form, then N₁ = N₂.`
+    },
+    {
+      id: "section-18",
+      title: "Section 18",
+      content: `c) If M →* N and N is in normal form, then any reduction strategy will eventually reach N.
 
 Part B: Parallel Reduction and Strip Lemma (35 points)
 
@@ -8435,9 +8433,12 @@ Call-by-value:
 
 (λx.M)N → M[x:=N] only if N is a value
 
-'''
-
-Call-by-name:
+'''`
+    },
+    {
+      id: "section-19",
+      title: "Section 19",
+      content: `Call-by-name:
 
 '''
 
@@ -8961,9 +8962,12 @@ a) Normal form detection algorithm (5 points)
 
 '''python
 
-def has_normal_form(term, depth=0, max_depth=1000):
-
- """Check if term has normal form using bounded reduction"""
+def has_normal_form(term, depth=0, max_depth=1000):`
+    },
+    {
+      id: "section-20",
+      title: "Section 20",
+      content: `"""Check if term has normal form using bounded reduction"""
 
  if depth > max_depth:
 
