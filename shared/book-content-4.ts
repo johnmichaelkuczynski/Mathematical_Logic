@@ -2,12 +2,24 @@ import { BookContent } from './book-content';
 
 export const bookContent: BookContent = {
   title: "Metalogic",
-  author: "Zhi Systems",
+  author: "Converted Document",
   sections: [
     {
-      id: "model-theory",
-      title: "Model Theory",
-      content: `<section id="structures-interpretations">Chapter 1: Structures and Interpretations
+      id: "section-1",
+      title: "Section 1",
+      content: `Metalogic
+
+
+
+--- Part 1 ---
+
+ Model Theory
+
+
+
+--- Chapter 1 ---
+
+: Structures and Interpretations
 
 1.1 Introduction to Mathematical Structures
 
@@ -21,12 +33,23 @@ export const bookContent: BookContent = {
 
 1.6 Elementary Properties of Structures
 
-Homework: Structures and Interpretations
 
-Solutions to Chapter 1 Homework
-</section>
 
-<section id="elementary-equivalence">Chapter 2: Elementary Equivalence
+--- Chapter 1 ---
+
+ Homework: Structures and Interpretations
+
+Solutions to 
+
+--- Chapter 1 ---
+
+ Homework
+
+
+
+--- Chapter 2 ---
+
+: Elementary Equivalence
 
 2.1 Introduction to Elementary Equivalence
 
@@ -42,12 +65,23 @@ Solutions to Chapter 1 Homework
 
 2.7 Applications to Classical Structures
 
-Homework: Elementary Equivalence
 
-Solutions to Chapter 2 Homework
-</section>
 
-<section id="lowenheim-skolem">Chapter 3: Löwenheim-Skolem Theorems
+--- Chapter 2 ---
+
+ Homework: Elementary Equivalence
+
+Solutions to 
+
+--- Chapter 2 ---
+
+ Homework
+
+
+
+--- Chapter 3 ---
+
+: Löwenheim-Skolem Theorems
 
 3.1 Introduction
 
@@ -63,12 +97,23 @@ Solutions to Chapter 2 Homework
 
 3.7 Variations and Generalizations
 
-Homework: Löwenheim-Skolem Theorems
 
-Solutions to Chapter 3 Homework
-</section>
 
-<section id="completeness-compactness">Chapter 4: Completeness and Compactness
+--- Chapter 3 ---
+
+ Homework: Löwenheim-Skolem Theorems
+
+Solutions to 
+
+--- Chapter 3 ---
+
+ Homework
+
+
+
+--- Chapter 4 ---
+
+: Completeness and Compactness
 
 4.1 Introduction to Completeness
 
@@ -80,32 +125,65 @@ Solutions to Chapter 3 Homework
 
 4.5 Applications of Compactness
 
-4.6 Variants and Extensions
+4.6 Non-Standard Models
 
-4.7 Limitations and Counterexamples
+4.7 Limitations and Extensions
 
-Homework: Completeness and Compactness
 
-Solutions to Chapter 4 Homework
-</section>`
-    },
-    {
-      id: "proof-theory",
-      title: "Proof Theory", 
-      content: `<section id="sequent-calculus">Chapter 5: Sequent Calculus
+
+--- Chapter 4 ---
+
+ Homework: Completeness and Compactness
+
+Solutions to 
+
+--- Chapter 4 ---
+
+ Homework
+
+
+
+--- Part 2 ---
+
+ Proof Theory
+
+
+
+--- Chapter 5 ---
+
+: Sequent Calculus
 
 5.1 Introduction to Proof Theory
 
-5.2 Sequents and Their Interpretation
+5.2 Sequent Rules and Derivations
 
 5.3 Properties of Sequent Derivations
 
-Homework: Sequent Calculus
+5.4 Cut Rule and Its Significance
 
-Solutions to Chapter 5 Homework
-</section>
+5.5 Examples and Applications
 
-<section id="cut-elimination">Chapter 6: Cut Elimination
+5.6 Comparison with Natural Deduction
+
+5.7 Extensions and Variations
+
+
+
+--- Chapter 5 ---
+
+ Homework: Sequent Calculus
+
+Solutions to 
+
+--- Chapter 5 ---
+
+ Homework
+
+
+
+--- Chapter 6 ---
+
+: Cut Elimination
 
 6.1 Introduction to Cut Elimination
 
@@ -117,12 +195,27 @@ Solutions to Chapter 5 Homework
 
 6.5 Applications of Cut Elimination
 
-Homework: Cut Elimination
+6.6 Consequences for Proof Theory
 
-Solutions to Chapter 6 Homework
-</section>
+6.7 Variants and Extensions
 
-<section id="normalization">Chapter 7: Normalization
+
+
+--- Chapter 6 ---
+
+ Homework: Cut Elimination
+
+Solutions to 
+
+--- Chapter 6 ---
+
+ Homework
+
+
+
+--- Chapter 7 ---
+
+: Normalization
 
 7.1 Introduction to Normalization
 
@@ -136,57 +229,95 @@ Solutions to Chapter 6 Homework
 
 7.6 Extensions and Limitations
 
-Homework: Normalization
+7.7 Connections to Type Theory
 
-Solutions to Chapter 7 Homework
-</section>
 
-<section id="consistency-proofs">Chapter 8: Consistency Proofs
+
+--- Chapter 7 ---
+
+ Homework: Normalization
+
+Solutions to 
+
+--- Chapter 7 ---
+
+ Homework
+
+
+
+--- Chapter 8 ---
+
+: Consistency Proofs
 
 8.1 Introduction to Consistency Proofs
 
 8.2 Relative Consistency Proofs
 
-8.3 Direct Consistency Proofs
+8.3 Gödel's Proof of Consistency
 
-8.4 Gentzen's Consistency Proof
+8.4 Gentzen's Proof Theory
 
-8.5 Constructive Consistency Proofs
+8.5 Ordinal Analysis
 
-8.6 Limitations of Consistency Proofs
+8.6 Proof-Theoretic Strength
 
 8.7 Applications and Examples
 
-Homework: Consistency Proofs
 
-Solutions to Chapter 8 Homework
-</section>`
-    },
-    {
-      id: "recursion-theory",
-      title: "Recursion Theory",
-      content: `<section id="recursive-functions">Chapter 9: Recursive Functions
+
+--- Chapter 8 ---
+
+ Homework: Consistency Proofs
+
+Solutions to 
+
+--- Chapter 8 ---
+
+ Homework
+
+
+
+--- Part 3 ---
+
+ Recursion Theory
+
+
+
+--- Chapter 9 ---
+
+: Recursive Functions
 
 9.1 Introduction to Recursive Functions
 
-9.2 Basic Recursive Functions
+9.2 Primitive Recursive Functions
 
-9.3 Function-Building Operations
+9.3 Examples and Basic Results
 
-9.4 Primitive Recursive Functions
+9.4 Ackermann's Function
 
-9.5 Primitive Recursive Predicates
+9.5 General Recursive Functions
 
-9.6 Course-of-Values Recursion
+9.6 The μ-Operator
 
 9.7 Limitations of Primitive Recursion
 
-Homework: Recursive Functions
 
-Solutions to Chapter 9 Homework
-</section>
 
-<section id="turing-computability">Chapter 10: Turing Computability
+--- Chapter 9 ---
+
+ Homework: Recursive Functions
+
+Solutions to 
+
+--- Chapter 9 ---
+
+ Homework
+
+
+
+--- Chapter 10 ---
+
+: Turing Computability
 
 10.1 Introduction to Turing Machines
 
@@ -202,12 +333,23 @@ Solutions to Chapter 9 Homework
 
 10.7 Encoding and Representation
 
-Homework: Turing Computability
 
-Solutions to Chapter 10 Homework
-</section>
 
-<section id="undecidability">Chapter 11: Undecidability
+--- Chapter 10 ---
+
+ Homework: Turing Computability
+
+Solutions to 
+
+--- Chapter 10 ---
+
+ Homework
+
+
+
+--- Chapter 11 ---
+
+: Undecidability
 
 11.1 Introduction to Decidability
 
@@ -223,12 +365,23 @@ Solutions to Chapter 10 Homework
 
 11.7 Undecidability in Other Areas
 
-Homework: Undecidability
 
-Solutions to Chapter 11 Homework
-</section>
 
-<section id="recursively-enumerable">Chapter 12: Recursively Enumerable Sets
+--- Chapter 11 ---
+
+ Homework: Undecidability
+
+Solutions to 
+
+--- Chapter 11 ---
+
+ Homework
+
+
+
+--- Chapter 12 ---
+
+: Recursively Enumerable Sets
 
 12.1 Introduction to Recursively Enumerable Sets
 
@@ -244,97 +397,151 @@ Solutions to Chapter 11 Homework
 
 12.7 Production Functions and Universal Sets
 
-Homework: Recursively Enumerable Sets
 
-Solutions to Chapter 12 Homework
-</section>`
-    },
-    {
-      id: "godels-results", 
-      title: "Gödel's Results",
-      content: `<section id="completeness-theorem">Chapter 13: Completeness Theorem
+
+--- Chapter 12 ---
+
+ Homework: Recursively Enumerable Sets
+
+Solutions to 
+
+--- Chapter 12 ---
+
+ Homework
+
+
+
+--- Part 4 ---
+
+ Gödel's Results
+
+
+
+--- Chapter 13 ---
+
+: Completeness Theorem
 
 13.1 Introduction to Completeness
 
-13.2 Statement of the Theorem
+13.2 Soundness and Completeness
 
-13.3 Henkin's Proof Strategy
+13.3 Henkin's Proof
 
-13.4 Constructing Maximal Consistent Sets
+13.4 Model Existence
 
-13.5 The Canonical Model
+13.5 Finite vs. Infinite Models
 
-13.6 Completing the Proof
+13.6 Löwenheim-Skolem Consequences
 
 13.7 Applications and Consequences
 
-Homework: Completeness Theorem
 
-Solutions to Chapter 13 Homework
-</section>
 
-<section id="first-incompleteness">Chapter 14: First Incompleteness Theorem
+--- Chapter 13 ---
+
+ Homework: Completeness Theorem
+
+Solutions to 
+
+--- Chapter 13 ---
+
+ Homework
+
+
+
+--- Chapter 14 ---
+
+: First Incompleteness Theorem
 
 14.1 Introduction to Incompleteness
 
-14.2 Representability and Arithmetic
+14.2 Gödelization
 
-14.3 Gödel Numbering
+14.3 Self-Reference
 
-14.4 The Diagonal Lemma
+14.4 The Incompleteness Proof
 
-14.5 The Incompleteness Theorem
+14.5 Consistency and Incompleteness
 
-14.6 Rosser's Strengthening
+14.6 Rosser's Theorem
 
 14.7 Applications and Extensions
 
-Homework: First Incompleteness Theorem
 
-Solutions to Chapter 14 Homework
-</section>
 
-<section id="second-incompleteness">Chapter 15: Second Incompleteness Theorem
+--- Chapter 14 ---
+
+ Homework: First Incompleteness Theorem
+
+Solutions to 
+
+--- Chapter 14 ---
+
+ Homework
+
+
+
+--- Chapter 15 ---
+
+: Second Incompleteness Theorem
 
 15.1 Introduction to the Second Incompleteness Theorem
 
-15.2 Formalizing Consistency
+15.2 Proof Predicates
 
-15.3 The Second Incompleteness Theorem
+15.3 Hilbert-Bernays Derivability Conditions
 
-15.4 Löb's Theorem
+15.4 The Second Incompleteness Proof
 
-15.5 Generalizations and Extensions
+15.5 Consistency Statements
 
-15.6 Consistency Hierarchies
+15.6 Limitations of Formal Systems
 
 15.7 Applications and Meta-Mathematics
 
-Homework: Second Incompleteness Theorem
 
-Solutions to Chapter 15 Homework
-</section>
 
-<section id="tarski-undefinability">Chapter 16: Tarski's Undefinability Theorem
+--- Chapter 15 ---
+
+ Homework: Second Incompleteness Theorem
+
+Solutions to 
+
+--- Chapter 15 ---
+
+ Homework
+
+
+
+--- Chapter 16 ---
+
+: Tarski's Undefinability Theorem
 
 16.1 Introduction to Undefinability
 
-16.2 The Concept of Truth
+16.2 Truth Predicates
 
 16.3 Tarski's Theorem
 
 16.4 The Liar Paradox
 
-16.5 Hierarchies of Truth
+16.5 Hierarchy of Truth Predicates
 
-16.6 Applications and Consequences
+16.6 Applications to Semantics
 
 16.7 Related Results
 
-Homework: Tarski's Undefinability Theorem
 
-Solutions to Chapter 16 Homework
-</section>`
+
+--- Chapter 16 ---
+
+ Homework: Tarski's Undefinability Theorem
+
+Solutions to 
+
+--- Chapter 16 ---
+
+ Homework`
     }
   ]
 };
