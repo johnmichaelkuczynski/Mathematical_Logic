@@ -695,6 +695,12 @@ Preferred communication style: Simple, everyday language.
   - Navigation now properly bypasses table of contents at beginning and jumps directly to real lecture content, homework assignments, and answer keys
   - Fixed header title display from "Introduction to Symbolic Logic" to "Mathematical Logic" in top-left application title
   - Complete Mathematical Logic platform transition achieved with fully functional clickable navigation and correct branding throughout
+- July 22, 2025: BOOK 3 TITLE AND FORMATTING FIXES - Header display and HTML tag cleanup
+  - FIXED header title to dynamically display correct subtitle for each book based on currentBookIndex
+  - Book 3 now correctly shows "Advanced Logical Systems" in top-left corner instead of "Mathematical Logic"
+  - REMOVED all unwanted HTML <h2> tags from Book 3 content for clean text display
+  - Eliminated <h2>Temporal Logic</h2>, <h2>Epistemic Logic</h2>, and other HTML formatting tags
+  - Book 3 content now displays clean, properly formatted text without HTML tag clutter
 - July 22, 2025: BOOK 2 AND BOOK 3 NAVIGATION FIXES - Complete clickable table of contents implementation
   - ✓ BOOK 2 COMPLETE: Created comprehensive clickable navigation for Formal Languages and Computation with 39 navigation entries
   - ✓ Organized Book 2 into 3 courses: Formal Language Theory (6 sections), Automata Theory (4 sections), Lambda Calculus (5 sections)

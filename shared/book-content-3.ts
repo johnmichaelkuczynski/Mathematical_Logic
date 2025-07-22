@@ -597,7 +597,7 @@ Solutions
     {
       id: "temporal-logic", 
       title: "Temporal Logic",
-      content: `<h2>Temporal Logic</h2>
+      content: `Temporal Logic
 
  Introduction
 
@@ -878,7 +878,7 @@ Solutions
     {
       id: "higher-order-logic",
       title: "Higher-Order Logic", 
-      content: `<h2>Epistemic Logic</h2>
+      content: `Epistemic Logic
 
  Introduction
 
@@ -1151,7 +1151,7 @@ Solutions
     {
       id: "non-classical-logic",
       title: "Non-Classical Logic", 
-      content: `<h2>Non-Classical Logics - Many-Valued Logics</h2>
+      content: `Non-Classical Logics - Many-Valued Logics
 
  Introduction
 
@@ -1522,7 +1522,7 @@ Solutions
     {
       id: "proof-theory",
       title: "Advanced Proof Theory",
-      content: `<h2>Fuzzy Logic</h2>
+      content: `Fuzzy Logic
 
  Introduction
 
@@ -1928,7 +1928,7 @@ Solutions
     {
       id: "computational-logic",
       title: "Computational Logic",
-      content: `<h2>Intuitionistic Logic</h2>
+      content: `Intuitionistic Logic
 
  Introduction
 
