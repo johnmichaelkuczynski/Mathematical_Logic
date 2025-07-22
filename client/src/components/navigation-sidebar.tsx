@@ -260,27 +260,27 @@ export default function NavigationSidebar({ bookIndex = 0 }: NavigationSidebarPr
         "structural-induction": "Lecture: Structural Induction - Reasoning About Recursive Structures",
         "answer-key-19": "Answer Key: Structural Induction",
         
-        // Book 4: Metalogic - Point to actual content sections based on text in content
-        "model-theory": "Model Theory",
-        "structures-interpretations": "Structures and Interpretations",
-        "elementary-equivalence": "Elementary Equivalence", 
-        "lowenheim-skolem": "Löwenheim-Skolem Theorems",
-        "completeness-compactness": "Completeness and Compactness",
-        "proof-theory": "Proof Theory",
-        "sequent-calculus": "Sequent Calculus",
-        "cut-elimination": "Cut Elimination",
-        "normalization": "Normalization", 
-        "consistency-proofs": "Consistency Proofs",
-        "recursion-theory": "Recursion Theory",
-        "recursive-functions": "Recursive Functions",
-        "turing-computability": "Turing Computability",
-        "undecidability": "Undecidability",
-        "recursively-enumerable": "Recursively Enumerable Sets",
-        "godels-results": "Gödel's Results",
-        "completeness-theorem": "Completeness Theorem",
-        "first-incompleteness": "First Incompleteness Theorem",
-        "second-incompleteness": "Second Incompleteness Theorem",
-        "tarski-undefinability": "Tarski's Undefinability Theorem"
+        // Book 4: Metalogic - Point to actual chapter content, not table of contents
+        "model-theory": "--- Part 1 ---",
+        "structures-interpretations": ": Structures and Interpretations",
+        "elementary-equivalence": ": Elementary Equivalence", 
+        "lowenheim-skolem": ": Löwenheim-Skolem Theorems",
+        "completeness-compactness": ": Completeness and Compactness",
+        "proof-theory": "--- Part 2 ---",
+        "sequent-calculus": ": Sequent Calculus",
+        "cut-elimination": ": Cut Elimination",
+        "normalization": ": Normalization", 
+        "consistency-proofs": ": Consistency Proofs",
+        "recursion-theory": "--- Part 3 ---",
+        "recursive-functions": ": Recursive Functions",
+        "turing-computability": ": Turing Computability",
+        "undecidability": ": Undecidability",
+        "recursively-enumerable": ": Recursively Enumerable Sets",
+        "godels-results": "--- Part 4 ---",
+        "completeness-theorem": ": Completeness Theorem",
+        "first-incompleteness": ": First Incompleteness Theorem",
+        "second-incompleteness": ": Second Incompleteness Theorem",
+        "tarski-undefinability": ": Tarski's Undefinability Theorem"
       };
       
       const searchText = titleMap[id];
