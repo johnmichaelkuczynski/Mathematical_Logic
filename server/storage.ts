@@ -4,8 +4,8 @@ import { eq, desc } from "drizzle-orm";
 
 export interface IStorage {
   createChatMessage(message: InsertChatMessage): Promise<ChatMessage>;
-  getChatMessages(): Promise<ChatMessage[]>;
-  clearChatMessages(): Promise<void>;
+  getChatMessages(bookIndex?: number): Promise<ChatMessage[]>;
+  clearChatMessages(bookIndex?: number): Promise<void>;
   createInstruction(instruction: InsertInstruction): Promise<Instruction>;
   getInstructions(): Promise<Instruction[]>;
   createRewrite(rewrite: InsertRewrite): Promise<Rewrite>;
@@ -99,13 +99,23 @@ export class MemStorage implements IStorage {
     return message;
   }
 
-  async getChatMessages(): Promise<ChatMessage[]> {
+  async getChatMessages(bookIndex: number = 0): Promise<ChatMessage[]> {
     return Array.from(this.chatMessages.values())
+      .filter(msg => msg.bookIndex === bookIndex)
       .sort((a, b) => a.timestamp.getTime() - b.timestamp.getTime());
   }
 
-  async clearChatMessages(): Promise<void> {
-    this.chatMessages.clear();
+  async clearChatMessages(bookIndex?: number): Promise<void> {
+    if (bookIndex !== undefined) {
+      // Clear messages for specific book
+      const toDelete = Array.from(this.chatMessages.entries())
+        .filter(([_, msg]) => msg.bookIndex === bookIndex)
+        .map(([id, _]) => id);
+      toDelete.forEach(id => this.chatMessages.delete(id));
+    } else {
+      // Clear all messages
+      this.chatMessages.clear();
+    }
   }
 
   async createInstruction(insertInstruction: InsertInstruction): Promise<Instruction> {
@@ -330,12 +340,18 @@ export class DatabaseStorage implements IStorage {
     return message;
   }
 
-  async getChatMessages(): Promise<ChatMessage[]> {
-    return await db.select().from(chatMessages).orderBy(desc(chatMessages.timestamp));
+  async getChatMessages(bookIndex: number = 0): Promise<ChatMessage[]> {
+    return await db.select().from(chatMessages)
+      .where(eq(chatMessages.bookIndex, bookIndex))
+      .orderBy(desc(chatMessages.timestamp));
   }
 
-  async clearChatMessages(): Promise<void> {
-    await db.delete(chatMessages);
+  async clearChatMessages(bookIndex?: number): Promise<void> {
+    if (bookIndex !== undefined) {
+      await db.delete(chatMessages).where(eq(chatMessages.bookIndex, bookIndex));
+    } else {
+      await db.delete(chatMessages);
+    }
   }
 
   async createInstruction(insertInstruction: InsertInstruction): Promise<Instruction> {

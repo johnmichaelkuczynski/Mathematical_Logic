@@ -350,6 +350,7 @@ export default function LivingBook() {
                 mathMode={mathMode}
                 selectedText={selectedTextForChat}
                 onSelectedTextUsed={() => setSelectedTextForChat("")}
+                bookIndex={0}
               />
             </div>
           </div>
@@ -384,6 +385,7 @@ export default function LivingBook() {
                 mathMode={mathMode}
                 selectedText={selectedTextForChat}
                 onSelectedTextUsed={() => setSelectedTextForChat("")}
+                bookIndex={1}
               />
             </div>
           </div>
@@ -418,6 +420,7 @@ export default function LivingBook() {
                 mathMode={mathMode}
                 selectedText={selectedTextForChat}
                 onSelectedTextUsed={() => setSelectedTextForChat("")}
+                bookIndex={2}
               />
             </div>
           </div>
@@ -452,6 +455,7 @@ export default function LivingBook() {
                 mathMode={mathMode}
                 selectedText={selectedTextForChat}
                 onSelectedTextUsed={() => setSelectedTextForChat("")}
+                bookIndex={3}
               />
             </div>
           </div>

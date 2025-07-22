@@ -33,8 +33,8 @@ function getModelDisplayName(model: AIModel): string {
   return modelNames[model] || model;
 }
 
-function getPaperContext(): string {
-  const fullContent = getFullDocumentContent();
+function getPaperContext(bookIndex: number = 0): string {
+  const fullContent = getFullDocumentContent(bookIndex);
   
   // Truncate content to prevent context length errors (max ~50,000 characters)
   const truncatedContent = fullContent.length > 50000 
@@ -86,7 +86,7 @@ function cleanRewriteText(text: string): string {
     .trim();
 }
 
-export async function generateRewrite(model: AIModel, originalText: string, instructions: string): Promise<string> {
+export async function generateRewrite(model: AIModel, originalText: string, instructions: string, bookIndex: number = 0): Promise<string> {
   const systemPrompt = `You are a professional editor and rewriter. Your task is to rewrite the provided text according to the specific instructions given by the user. 
 
 Key Guidelines:
@@ -279,8 +279,8 @@ Respond thoughtfully to continue our discussion about this passage from the Trac
   }
 }
 
-export async function generateAIResponse(model: AIModel, prompt: string, isInstruction: boolean = false, chatHistory: ChatMessage[] = []): Promise<string> {
-  const paperContext = getPaperContext();
+export async function generateAIResponse(model: AIModel, prompt: string, isInstruction: boolean = false, chatHistory: ChatMessage[] = [], bookIndex: number = 0): Promise<string> {
+  const paperContext = getPaperContext(bookIndex);
   
   // Build conversation context from history - keep it concise
   let conversationContext = "";
@@ -403,8 +403,8 @@ async function generatePerplexityResponse(prompt: string, systemPrompt: string):
   return data.choices[0].message.content || "I apologize, but I couldn't generate a response.";
 }
 
-export async function generateQuiz(model: AIModel, sourceText: string, instructions: string, includeAnswerKey: boolean = false): Promise<{ testContent: string; answerKey?: string }> {
-  const paperContext = getPaperContext();
+export async function generateQuiz(model: AIModel, sourceText: string, instructions: string, includeAnswerKey: boolean = false, bookIndex: number = 0): Promise<{ testContent: string; answerKey?: string }> {
+  const paperContext = getPaperContext(bookIndex);
   
   const systemPrompt = `${paperContext}
 

@@ -18,10 +18,10 @@ interface ChatInterfaceProps {
   mathMode?: boolean;
   selectedText?: string;
   onSelectedTextUsed?: () => void;
-
+  bookIndex?: number;
 }
 
-export default function ChatInterface({ selectedModel, mathMode = true, selectedText, onSelectedTextUsed }: ChatInterfaceProps) {
+export default function ChatInterface({ selectedModel, mathMode = true, selectedText, onSelectedTextUsed, bookIndex = 0 }: ChatInterfaceProps) {
   const [message, setMessage] = useState("");
   const [emailDialogOpen, setEmailDialogOpen] = useState(false);
   const [emailAddress, setEmailAddress] = useState("");
@@ -30,7 +30,11 @@ export default function ChatInterface({ selectedModel, mathMode = true, selected
 
 
   const { data: chatHistory = [], refetch } = useQuery({
-    queryKey: ["/api/chat/history"],
+    queryKey: ["/api/chat/history", bookIndex],
+    queryFn: async () => {
+      const response = await apiRequest(`/api/chat/history?bookIndex=${bookIndex}`);
+      return Array.isArray(response) ? response : [];
+    },
     refetchInterval: 5000,
   });
 
@@ -99,7 +103,7 @@ export default function ChatInterface({ selectedModel, mathMode = true, selected
   };
 
   const chatMutation = useMutation({
-    mutationFn: async (data: { message: string; model: AIModel }) => {
+    mutationFn: async (data: { message: string; model: AIModel; bookIndex: number }) => {
       const response = await apiRequest("/api/chat", {
         method: "POST",
         body: JSON.stringify(data)
@@ -121,7 +125,7 @@ export default function ChatInterface({ selectedModel, mathMode = true, selected
 
   const clearChatMutation = useMutation({
     mutationFn: () => 
-      apiRequest("/api/chat/clear", {
+      apiRequest(`/api/chat/clear?bookIndex=${bookIndex}`, {
         method: "DELETE",
       }),
     onSuccess: () => {
@@ -154,6 +158,7 @@ export default function ChatInterface({ selectedModel, mathMode = true, selected
     chatMutation.mutate({
       message: finalMessage,
       model: selectedModel,
+      bookIndex,
     });
   };
 

@@ -280,13 +280,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Chat endpoint with authentication
   app.post("/api/chat", async (req, res) => {
     try {
-      const { message, model } = chatRequestSchema.parse(req.body);
+      const { message, model, bookIndex } = chatRequestSchema.parse(req.body);
       const user = await getCurrentUser(req);
       
-      // Get conversation history for context
-      const chatHistory = await storage.getChatMessages();
+      // Get conversation history for specific book
+      const chatHistory = await storage.getChatMessages(bookIndex);
       
-      const fullResponse = await generateAIResponse(model, message, false, chatHistory);
+      const fullResponse = await generateAIResponse(model, message, false, chatHistory, bookIndex);
       
       // Check if user has access to full features
       let response = fullResponse;
@@ -306,6 +306,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         message,
         response: fullResponse,
         model,
+        bookIndex,
         context: { documentContext: true }
       });
       
@@ -319,13 +320,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Instruction endpoint with authentication
   app.post("/api/instruction", async (req, res) => {
     try {
-      const { instruction, model } = instructionRequestSchema.parse(req.body);
+      const { instruction, model, bookIndex } = instructionRequestSchema.parse(req.body);
       const user = await getCurrentUser(req);
       
-      const documentContext = getFullDocumentContent();
+      const documentContext = getFullDocumentContent(bookIndex);
       const fullPrompt = `Document Content: ${documentContext}\n\nInstruction: ${instruction}`;
       
-      const fullResponse = await generateAIResponse(model, fullPrompt, true);
+      const fullResponse = await generateAIResponse(model, fullPrompt, true, [], bookIndex);
       
       // Check if user has access to full features
       let response = fullResponse;
@@ -357,7 +358,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get chat history
   app.get("/api/chat/history", async (req, res) => {
     try {
-      const messages = await storage.getChatMessages();
+      const bookIndex = parseInt(req.query.bookIndex as string) || 0;
+      const messages = await storage.getChatMessages(bookIndex);
       res.json(messages);
     } catch (error) {
       console.error("Chat history error:", error);
@@ -368,7 +370,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Clear chat history
   app.delete("/api/chat/clear", async (req, res) => {
     try {
-      await storage.clearChatMessages();
+      const bookIndex = parseInt(req.query.bookIndex as string) || 0;
+      await storage.clearChatMessages(bookIndex);
       res.json({ success: true });
     } catch (error) {
       console.error("Clear chat error:", error);

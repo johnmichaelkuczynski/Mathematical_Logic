@@ -7,6 +7,7 @@ export const chatMessages = pgTable("chat_messages", {
   message: text("message").notNull(),
   response: text("response").notNull(),
   model: text("model").notNull(),
+  bookIndex: integer("book_index").default(0).notNull(),
   timestamp: timestamp("timestamp").defaultNow().notNull(),
   context: jsonb("context"),
 });
@@ -216,11 +217,13 @@ export type AIModel = "deepseek" | "openai" | "anthropic" | "perplexity";
 export const chatRequestSchema = z.object({
   message: z.string(),
   model: z.enum(["deepseek", "openai", "anthropic", "perplexity"]),
+  bookIndex: z.number().default(0),
 });
 
 export const instructionRequestSchema = z.object({
   instruction: z.string(),
   model: z.enum(["deepseek", "openai", "anthropic", "perplexity"]),
+  bookIndex: z.number().default(0),
 });
 
 export const rewriteRequestSchema = z.object({
