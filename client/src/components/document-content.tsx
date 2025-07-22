@@ -6,10 +6,11 @@ import { useTextSelection } from "@/hooks/use-text-selection";
 import SelectionToolbar from "@/components/selection-toolbar";
 import ChunkingModal from "@/components/chunking-modal";
 
-import { bookContent as paperContent } from "@shared/book-content";
+import { allBooks } from "@shared/book-content";
 import { Copy, Lock } from "lucide-react";
 
 interface DocumentContentProps {
+  bookIndex?: number;
   mathMode?: boolean;
   onQuestionFromSelection?: (question: string) => void;
   onTextSelectedForChat?: (text: string) => void;
@@ -20,6 +21,7 @@ interface DocumentContentProps {
 }
 
 export default function DocumentContent({ 
+  bookIndex = 0,
   mathMode = true, 
   onQuestionFromSelection, 
   onTextSelectedForChat, 
@@ -121,7 +123,8 @@ export default function DocumentContent({
       selection?.addRange(range);
       
       // Get the full document text
-      const fullText = paperContent.sections.map((section: any) => 
+      const currentBook = allBooks[bookIndex];
+      const fullText = currentBook.sections.map((section: any) => 
         `${section.title}\n\n${section.content}`
       ).join('\n\n');
       
@@ -278,15 +281,15 @@ export default function DocumentContent({
             {/* Document Title */}
             <header className="text-center mb-12">
               <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-2">
-                {paperContent.title}
+                {allBooks[bookIndex].title}
               </h1>
               <p className="text-lg font-medium text-slate-700 dark:text-slate-300 text-center">
-                by {paperContent.author}
+                by {allBooks[bookIndex].author}
               </p>
             </header>
 
             {/* Full Document Content - No Paywall */}
-            {paperContent.sections.map((section: any, index: number) => (
+            {allBooks[bookIndex].sections.map((section: any, index: number) => (
               <section key={section.id} id={section.id} className="mb-12">
                 <div 
                   className={`text-slate-800 dark:text-slate-200 leading-relaxed prose prose-lg max-w-none ${mathMode ? 'document-math-content' : 'document-text-content'}`}

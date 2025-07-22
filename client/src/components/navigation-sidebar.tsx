@@ -1,5 +1,9 @@
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { bookContent as paperContent } from "@shared/book-content";
+import { allBooks } from "@shared/book-content";
+
+interface NavigationSidebarProps {
+  bookIndex?: number;
+}
 
 // Create a comprehensive table of contents based on the Mathematical Logic content
 const createTableOfContents = () => {
@@ -80,7 +84,7 @@ const tableOfContents = createTableOfContents();
 
 
 
-export default function NavigationSidebar() {
+export default function NavigationSidebar({ bookIndex = 0 }: NavigationSidebarProps) {
   const handleNavClick = (id: string) => {
     console.log(`Clicking navigation item: ${id}`);
     

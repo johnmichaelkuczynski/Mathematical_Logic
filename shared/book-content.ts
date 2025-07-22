@@ -10,9 +10,10 @@ export interface BookContent {
   sections: BookSection[];
 }
 
+// Book 1 Content
 export const bookContent: BookContent = {
-  title: "Mathematical Logic",
-  author: "Zhi Systems",
+  title: "Mathematical Logic - Book 1",
+  author: "Comprehensive Course",
   sections: [
     {
       id: "section-1",
@@ -17811,7 +17812,76 @@ The key patterns we've seen include:
   ]
 };
 
+// Book 2 Content (placeholder - will be replaced with actual content)
+export const bookContent2: BookContent = {
+  title: "Mathematical Logic - Book 2",
+  author: "Comprehensive Course",
+  sections: [
+    {
+      id: "section-1",
+      title: "Section 1",
+      content: `Advanced Logic
+
+Mathematical Logic Track - Book 2
+
+
+
+--- Part 2 ---
+
+
+
+Advanced Topics
+
+Topics covered: 
+
+- Higher-Order Logic
+
+ * Second-order quantification
+
+ * Type theory
+
+ * Lambda calculus
+
+- Modal Logic
+
+ * Necessity and possibility
+
+ * Possible worlds semantics
+
+ * Temporal logic
+
+- Non-Classical Logics
+
+ * Intuitionistic logic
+
+ * Relevance logic
+
+ * Paraconsistent logic
+
+- Computability Theory
+
+ * Turing machines
+
+ * Recursive functions
+
+ * Church-Turing thesis
+
+- Completeness and Incompleteness
+
+ * Gödel's completeness theorem
+
+ * Gödel's incompleteness theorems
+
+ * Decidability and undecidability`
+    }
+  ]
+};
+
+// All books array for easy management
+export const allBooks: BookContent[] = [bookContent, bookContent2];
+
 // Function to get full document content as a string
-export function getFullDocumentContent(): string {
-  return bookContent.sections.map(section => `${section.title}\n\n${section.content}`).join('\n\n');
+export function getFullDocumentContent(bookIndex: number = 0): string {
+  const book = allBooks[bookIndex];
+  return book.sections.map(section => `${section.title}\n\n${section.content}`).join('\n\n');
 }

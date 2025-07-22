@@ -19,7 +19,8 @@ import PaymentModal from "@/components/payment-modal";
 
 
 import { initializeMathRenderer } from "@/lib/math-renderer";
-import { bookContent, getFullDocumentContent } from "@shared/book-content";
+import { allBooks, bookContent, bookContent2, getFullDocumentContent } from "@shared/book-content";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from "@/hooks/use-auth";
 import type { AIModel } from "@shared/schema";
 
@@ -27,6 +28,7 @@ export default function LivingBook() {
   const { user, logout, isAuthenticated } = useAuth();
   const [selectedModel, setSelectedModel] = useState<AIModel>("openai");
   const [mathMode, setMathMode] = useState<boolean>(true);
+  const [currentBookIndex, setCurrentBookIndex] = useState<number>(0);
   const [questionFromSelection, setQuestionFromSelection] = useState<string>("");
   const [selectedTextForChat, setSelectedTextForChat] = useState<string>("");
   const [rewriteModalOpen, setRewriteModalOpen] = useState(false);
@@ -184,7 +186,7 @@ export default function LivingBook() {
 
 
   const getFullDocumentText = () => {
-    return bookContent.sections
+    return allBooks[currentBookIndex].sections
       .map((section: any) => section.content)
       .join('\n\n');
   };
@@ -232,7 +234,7 @@ export default function LivingBook() {
                 variant="outline"
                 size="sm"
                 onClick={() => {
-                  const fullText = getFullDocumentContent();
+                  const fullText = getFullDocumentContent(currentBookIndex);
                   handleCreateStudyGuideFromSelection(fullText);
                 }}
                 className="flex items-center space-x-1 sm:space-x-2 text-blue-600 border-blue-200 hover:bg-blue-50"
@@ -306,36 +308,85 @@ export default function LivingBook() {
         </div>
       </header>
 
-      <div className="flex max-w-none w-full main-content-with-bottom-bar">
-        {/* Navigation Sidebar - MOBILE FIX: Wider for readability, normal on desktop */}
-        <div className="w-20 md:w-60 flex-shrink-0">
-          <NavigationSidebar />
+      {/* Book Tabs */}
+      <Tabs value={currentBookIndex.toString()} onValueChange={(value) => setCurrentBookIndex(parseInt(value))} className="w-full">
+        <div className="bg-card border-b border-border sticky top-16 z-40">
+          <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-8">
+            <TabsList className="grid grid-cols-4 w-full max-w-md">
+              <TabsTrigger value="0">Book 1</TabsTrigger>
+              <TabsTrigger value="1">Book 2</TabsTrigger>
+              <TabsTrigger value="2" disabled>Book 3</TabsTrigger>
+              <TabsTrigger value="3" disabled>Book 4</TabsTrigger>
+            </TabsList>
+          </div>
         </div>
 
-        {/* Main Content Area - MOBILE FIX: Maximum space, normal on desktop */}
-        <main className="flex-1 max-w-none md:max-w-5xl px-1 md:px-4">
-          {/* Document Content */}
-          <DocumentContent 
-            mathMode={mathMode}
-            onQuestionFromSelection={handleQuestionFromSelection}
-            onTextSelectedForChat={handleTextSelectedForChat}
-            onRewriteFromSelection={handleRewriteFromSelection}
-            onPassageDiscussion={handlePassageDiscussion}
-            onCreateStudyGuide={handleCreateStudyGuideFromSelection}
-            onTestMe={handleTestMeFromSelection}
-          />
-        </main>
+        <TabsContent value="0" className="m-0">
+          <div className="flex max-w-none w-full main-content-with-bottom-bar">
+            {/* Navigation Sidebar - MOBILE FIX: Wider for readability, normal on desktop */}
+            <div className="w-20 md:w-60 flex-shrink-0">
+              <NavigationSidebar />
+            </div>
 
-        {/* Chat Panel - MOBILE FIX: Very narrow on mobile, normal on desktop */}
-        <div className="w-4 md:w-96 flex-shrink-0">
-          <ChatInterface 
-            selectedModel={selectedModel} 
-            mathMode={mathMode}
-            selectedText={selectedTextForChat}
-            onSelectedTextUsed={() => setSelectedTextForChat("")}
-          />
-        </div>
-      </div>
+            {/* Main Content Area - MOBILE FIX: Maximum space, normal on desktop */}
+            <main className="flex-1 max-w-none md:max-w-5xl px-1 md:px-4">
+              {/* Document Content */}
+              <DocumentContent 
+                mathMode={mathMode}
+                onQuestionFromSelection={handleQuestionFromSelection}
+                onTextSelectedForChat={handleTextSelectedForChat}
+                onRewriteFromSelection={handleRewriteFromSelection}
+                onPassageDiscussion={handlePassageDiscussion}
+                onCreateStudyGuide={handleCreateStudyGuideFromSelection}
+                onTestMe={handleTestMeFromSelection}
+              />
+            </main>
+
+            {/* Chat Panel - MOBILE FIX: Very narrow on mobile, normal on desktop */}
+            <div className="w-4 md:w-96 flex-shrink-0">
+              <ChatInterface 
+                selectedModel={selectedModel} 
+                mathMode={mathMode}
+                selectedText={selectedTextForChat}
+                onSelectedTextUsed={() => setSelectedTextForChat("")}
+              />
+            </div>
+          </div>
+        </TabsContent>
+
+        <TabsContent value="1" className="m-0">
+          <div className="flex max-w-none w-full main-content-with-bottom-bar">
+            {/* Navigation Sidebar - MOBILE FIX: Wider for readability, normal on desktop */}
+            <div className="w-20 md:w-60 flex-shrink-0">
+              <NavigationSidebar />
+            </div>
+
+            {/* Main Content Area - MOBILE FIX: Maximum space, normal on desktop */}
+            <main className="flex-1 max-w-none md:max-w-5xl px-1 md:px-4">
+              {/* Document Content */}
+              <DocumentContent 
+                mathMode={mathMode}
+                onQuestionFromSelection={handleQuestionFromSelection}
+                onTextSelectedForChat={handleTextSelectedForChat}
+                onRewriteFromSelection={handleRewriteFromSelection}
+                onPassageDiscussion={handlePassageDiscussion}
+                onCreateStudyGuide={handleCreateStudyGuideFromSelection}
+                onTestMe={handleTestMeFromSelection}
+              />
+            </main>
+
+            {/* Chat Panel - MOBILE FIX: Very narrow on mobile, normal on desktop */}
+            <div className="w-4 md:w-96 flex-shrink-0">
+              <ChatInterface 
+                selectedModel={selectedModel} 
+                mathMode={mathMode}
+                selectedText={selectedTextForChat}
+                onSelectedTextUsed={() => setSelectedTextForChat("")}
+              />
+            </div>
+          </div>
+        </TabsContent>
+      </Tabs>
 
       {/* Instruction Interface - Bottom Bar */}
       <InstructionInterface 
@@ -352,7 +403,7 @@ export default function LivingBook() {
         selectedModel={selectedModel}
         mode={rewriteMode}
         selectedText={selectedTextForRewrite}
-        fullDocumentText={getFullDocumentContent()}
+        fullDocumentText={getFullDocumentContent(currentBookIndex)}
       />
 
       {/* Passage Discussion Modal */}
