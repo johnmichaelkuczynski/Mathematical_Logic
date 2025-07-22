@@ -283,6 +283,11 @@ export default function DocumentContent({
               <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-2">
                 {allBooks[bookIndex].title}
               </h1>
+              {allBooks[bookIndex].subtitle && (
+                <h2 className="text-xl font-medium text-slate-600 dark:text-slate-400 mb-2">
+                  {allBooks[bookIndex].subtitle}
+                </h2>
+              )}
               <p className="text-lg font-medium text-slate-700 dark:text-slate-300 text-center">
                 by {allBooks[bookIndex].author}
               </p>

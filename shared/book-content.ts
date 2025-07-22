@@ -6,6 +6,7 @@ export interface BookSection {
 
 export interface BookContent {
   title: string;
+  subtitle?: string;
   author: string;
   sections: BookSection[];
 }
@@ -13,7 +14,8 @@ export interface BookContent {
 // Book 1 Content
 export const bookContent: BookContent = {
   title: "Mathematical Logic - Book 1",
-  author: "Comprehensive Course",
+  subtitle: "Foundations",
+  author: "Zhi Systems",
   sections: [
     {
       id: "section-1",
