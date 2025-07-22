@@ -1,3 +1,5 @@
+import { BookContent } from './book-content';
+
 export const bookContent: BookContent = {
   title: "Metalogic",
   subtitle: "Metalogic",
