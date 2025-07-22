@@ -695,6 +695,13 @@ Preferred communication style: Simple, everyday language.
   - Navigation now properly bypasses table of contents at beginning and jumps directly to real lecture content, homework assignments, and answer keys
   - Fixed header title display from "Introduction to Symbolic Logic" to "Mathematical Logic" in top-left application title
   - Complete Mathematical Logic platform transition achieved with fully functional clickable navigation and correct branding throughout
+- July 22, 2025: CRITICAL NAVIGATION MAPPING FIX - Corrected text search patterns to match actual book content
+  - FIXED broken navigation by examining actual book content structure instead of assuming chapter titles
+  - Book 3 uses "--- Chapter X ---" pattern followed by topic on separate lines (not "Chapter X: Topic")
+  - Book 4 uses same "--- Chapter X ---" pattern with different content structure
+  - Updated all title mappings to match EXACT text patterns found in book-content-3.ts and book-content-4.ts
+  - Navigation search now finds actual chapter markers instead of failing with "No element found"
+  - Comprehensive navigation with 60+ clickable entries now properly functional across all four books
 - July 22, 2025: BOOK 3 TITLE AND FORMATTING FIXES - Header display and HTML tag cleanup
   - FIXED header title to dynamically display correct subtitle for each book based on currentBookIndex
   - Book 3 now correctly shows "Advanced Logical Systems" in top-left corner instead of "Mathematical Logic"
