@@ -17812,67 +17812,527 @@ The key patterns we've seen include:
   ]
 };
 
-// Book 2 Content (placeholder - will be replaced with actual content)
+// Book 2 Content - Formal Languages and Computation
 export const bookContent2: BookContent = {
-  title: "Mathematical Logic - Book 2",
-  author: "Comprehensive Course",
+  title: "Formal Languages and Computation",
+  author: "Logic Department",
   sections: [
     {
-      id: "section-1",
-      title: "Section 1",
-      content: `Advanced Logic
+      id: "formal-language-theory",
+      title: "Formal Language Theory",
+      content: `Formal Languages and Computation
 
-Mathematical Logic Track - Book 2
+Mathematical Logic Track - Part 2
 
+Topics covered:
 
+- Formal Language Theory
+ * Regular languages
+ * Context-free languages
+ * Context-sensitive languages
+ * Recursively enumerable languages
+ * Chomsky hierarchy
 
---- Part 2 ---
-
-
-
-Advanced Topics
-
-Topics covered: 
-
-- Higher-Order Logic
-
- * Second-order quantification
-
- * Type theory
-
- * Lambda calculus
-
-- Modal Logic
-
- * Necessity and possibility
-
- * Possible worlds semantics
-
- * Temporal logic
-
-- Non-Classical Logics
-
- * Intuitionistic logic
-
- * Relevance logic
-
- * Paraconsistent logic
-
-- Computability Theory
-
+- Automata Theory
+ * Finite automata
+ * Pushdown automata
  * Turing machines
 
- * Recursive functions
+- Lambda Calculus
+ * Untyped lambda calculus
+ * Typed lambda calculus
+ * Church-Rosser theorem
+ * Relationship to computation
 
- * Church-Turing thesis
+Course 1: Formal Language Theory
 
-- Completeness and Incompleteness
+Lecture 1: Regular Languages
 
- * Gödel's completeness theorem
+1. Introduction to Regular Languages
 
- * Gödel's incompleteness theorems
+Imagine you're tasked with writing a program to verify email addresses. How would you determine if a string like "user@domain.com" is a valid email address? Or consider checking if a string matches a specific pattern, like finding all dates in the format "MM/DD/YYYY" within a document. These are exactly the kinds of problems that regular languages help us solve.
 
- * Decidability and undecidability`
+Regular languages are one of the simplest yet most practical classes of formal languages. They provide us with a mathematical framework for describing patterns that can be recognized using a finite amount of memory. This property makes them particularly useful in real-world applications like pattern matching, lexical analysis, and text processing.
+
+To understand regular languages, let's start with a simple example. Consider the pattern "any string of a's and b's that ends with 'abb'". This seemingly straightforward description actually defines a regular language - it's a precise way of describing an infinite set of strings that follow this pattern, such as "abb", "aabb", "babb", "aaabb", and so on.
+
+2. Building Our Foundation
+
+Before diving deeper into regular languages, we need to establish some fundamental concepts. Think of these as the alphabet and grammar rules of our mathematical language.
+
+The Alphabet (Σ)
+
+Just as English has its 26 letters, our languages work with their own alphabets. We denote an alphabet with Σ (sigma), and it's simply a finite set of symbols. For example:
+
+- Binary alphabet: Σ = {0, 1}
+- Simple text alphabet: Σ = {a, b, c}
+- ASCII characters could form a larger alphabet
+
+A crucial point here is that the alphabet must be finite - we can't have an infinite number of different symbols.
+
+Strings: Building with Our Alphabet
+
+Using our alphabet, we can create strings by combining symbols, just like we form words using letters. For example, if our alphabet is Σ = {a, b}, we can create strings like:
+
+- "a"
+- "ab"
+- "baba"
+- "abb"
+
+We also have a special string called the empty string, denoted by ε (epsilon), which contains no symbols. Think of it like an empty word - it's still a string, just one with zero length.
+
+Languages: Collections of Strings
+
+A language is simply a set of strings. It could be:
+
+- Finite: {a, ab, abb}
+- Infinite: "all strings that start with 'a'"
+- Even empty: {} (the empty language, containing no strings)
+
+3. Regular Expressions: A Pattern Language
+
+Regular expressions are perhaps the most intuitive way to describe regular languages. They're so practical that virtually every modern programming language includes support for them. Let's build them up step by step.
+
+The Basic Building Blocks
+
+1. Single symbols from our alphabet
+ - If Σ = {a, b}, then "a" is a regular expression matching just the string "a"
+
+2. Empty string (ε) and empty language (∅)
+ - ε matches just the empty string
+ - ∅ matches nothing
+
+Combining Patterns: The Three Fundamental Operations
+
+1. Union (|): "This OR That"
+ Suppose you want to match either "cat" or "dog". In regular expression notation:
+ - cat|dog
+ This matches exactly two strings: "cat" and "dog"
+
+2. Concatenation (·): "This THEN That"
+ To match "good" followed by "bye":
+ - good·bye (often written simply as goodbye)
+ This matches exactly one string: "goodbye"
+
+3. Kleene Star (*): "Zero or More Repetitions"
+ To match any number of "ha"s:
+ - (ha)*
+ This matches: "", "ha", "haha", "hahaha", and so on
+
+Let's look at a practical example. The regular expression (a|b)*abb matches "any string of a's and b's ending in abb". Let's break down how this works:
+
+- (a|b) means "either a or b"
+- (a|b)* means "any sequence of a's and b's" (including none)
+- abb is our required ending
+- Putting it all together: "any sequence of a's and b's, followed by abb"
+
+4. Finite Automata: The Machines Behind the Patterns
+
+While regular expressions give us a way to write down patterns, finite automata provide a mechanical way to recognize these patterns. Think of a finite automaton as a simple machine that reads a string symbol by symbol and decides whether to accept or reject it.
+
+Deterministic Finite Automata (DFA)
+
+Let's build a DFA to recognize strings ending in 'abb'. Here's how it works:
+
+1. The machine starts in its initial state (let's call it q₀)
+2. For each symbol it reads, it moves to a new state based on fixed rules
+3. After reading the entire string, if the machine is in an "accepting" state, it accepts the string
+
+Here's how we could read the string "babb":
+- Start in state q₀
+- Read 'b': stay in q₀
+- Read 'a': move to q₁
+- Read 'b': move to q₂
+- Read 'b': move to q₃ (accepting state)
+- String is accepted!
+
+Nondeterministic Finite Automata (NFA)
+
+NFAs are like DFAs with superpowers - they can be in multiple states at once and can make moves without reading any symbol (ε-moves). While this might seem more powerful, a fundamental theorem tells us that NFAs and DFAs recognize exactly the same languages.
+
+5. The Power and Limitations of Regular Languages
+
+Regular languages have some remarkable properties that make them especially useful in practice.
+
+Closure Properties
+
+Regular languages are closed under many operations, meaning if we perform these operations on regular languages, we get regular languages back. It's like arithmetic with numbers - adding two integers always gives you an integer.
+
+For example:
+- If L₁ and L₂ are regular languages, then L₁ ∪ L₂ (their union) is regular
+- If L is regular, then L* (Kleene star) is regular
+- If L is regular, then LR (reverse) is regular
+
+The Pumping Lemma: Understanding Limitations
+
+Not every pattern we might want to recognize is a regular language. The pumping lemma helps us prove this. Here's an intuitive way to think about it:
+
+Imagine a DFA reading a very long string. Since it has finite memory (states), it must eventually start repeating states. This means that certain parts of the input can be "pumped" - repeated any number of times - while still producing a valid string.
+
+For example, the language {aⁿbⁿ | n ≥ 0} (equal numbers of a's and b's) is not regular because it would require infinite memory to count and compare the numbers of a's and b's.
+
+6. Applications in the Real World
+
+Regular languages aren't just theoretical constructs - they're used everywhere in computer science:
+
+1. Pattern Matching
+ - Finding email addresses in text
+ - Validating phone numbers
+ - Searching for specific patterns in files
+
+2. Lexical Analysis
+ - Breaking source code into tokens
+ - Identifying keywords, identifiers, and literals
+
+3. Input Validation
+ - Checking if user input matches required formats
+ - Validating data before processing
+
+Consider this practical example: validating an email address. The pattern:
+
+[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}
+
+This regular expression captures the essential structure of email addresses while allowing for the variety we see in practice.
+
+7. Looking Ahead
+
+Regular languages form the foundation of our study of formal languages. They're the simplest class in the Chomsky hierarchy, yet they're powerful enough to solve many practical problems. As we move forward to context-free languages and beyond, we'll see how adding power to our language classes allows us to describe increasingly complex patterns - but always at a cost in terms of computational resources needed to recognize them.
+
+Understanding regular languages isn't just about learning the theory - it's about developing an intuition for what patterns can and cannot be recognized with finite memory, and how to effectively use tools like regular expressions in practical programming tasks.`
+    },
+    {
+      id: "context-free-languages", 
+      title: "Context-free Languages",
+      content: `Lecture 2: Context-free Languages
+
+1. Introduction to Context-free Languages
+
+Context-free languages represent the next level up in the Chomsky hierarchy from regular languages. While regular languages can be recognized by finite automata with no memory, context-free languages require a stack - a form of memory that operates on a "last in, first out" basis.
+
+Why Context-free Languages Matter
+
+Consider trying to match parentheses in a programming language. You need to ensure that every opening parenthesis has a corresponding closing parenthesis, and that they're properly nested. This is impossible with regular languages but natural for context-free languages.
+
+Examples of context-free languages:
+- Balanced parentheses: {(), (()), ((())), ...}
+- Arithmetic expressions with proper operator precedence
+- Most programming language syntax
+
+2. Context-free Grammars
+
+A context-free grammar (CFG) consists of:
+- A set of terminal symbols (the alphabet)
+- A set of nonterminal symbols (variables)
+- A set of production rules
+- A start symbol
+
+Example grammar for balanced parentheses:
+S → ε
+S → (S)
+S → SS
+
+3. Pushdown Automata
+
+Context-free languages are recognized by pushdown automata (PDAs). A PDA is like a finite automaton with an additional stack memory. The stack allows the automaton to "remember" information from earlier in the input.
+
+Key operations:
+- Push symbols onto the stack
+- Pop symbols from the stack
+- Peek at the top of the stack
+
+4. Parsing and Parse Trees
+
+When a string is generated by a grammar, we can represent this generation process as a parse tree. This tree shows how the string was derived from the start symbol through a series of rule applications.
+
+Parse trees are fundamental to:
+- Compiler design
+- Natural language processing
+- XML and JSON parsing
+
+5. Limitations of Context-free Languages
+
+Not all languages are context-free. The classic example is:
+{aⁿbⁿcⁿ | n ≥ 0}
+
+This language requires comparing three separate counts, which exceeds the power of a single stack.
+
+6. Applications
+
+Context-free languages are essential in:
+- Programming language design
+- Compiler construction
+- Markup language processing
+- Natural language parsing
+
+Homework Assignment 2: Context-free Languages
+
+Part A: Grammar Design (30 points)
+
+1. (15 points) Design context-free grammars for the following languages:
+
+a) All strings over {a, b} with equal numbers of a's and b's
+b) All strings of the form {aⁱbʲaⁱ | i, j ≥ 0}
+c) All well-formed arithmetic expressions using +, *, (, ) and variables
+
+2. (15 points) For each grammar in question 1, provide:
+a) A derivation for one example string
+b) The corresponding parse tree
+
+Part B: Pushdown Automata (35 points)
+
+3. (20 points) Construct PDAs for the following languages:
+a) {wcwᴿ | w ∈ {a,b}*}
+b) {aⁱbʲ | i ≥ j ≥ 0}
+
+4. (15 points) Convert one of your CFGs from Part A to an equivalent PDA using the standard construction algorithm.
+
+Part C: Proofs and Analysis (35 points)
+
+5. (20 points) Prove that the language L = {aⁱbʲcᵏ | i = j or j = k} is context-free by constructing a CFG.
+
+6. (15 points) Use the pumping lemma for context-free languages to prove that {aⁿbⁿcⁿ | n ≥ 0} is not context-free.
+
+Answer Key: Context-free Languages Homework
+
+Part A: Grammar Design (30 points)
+
+Question 1 (15 points)
+
+a) Equal numbers of a's and b's (5pts)
+S → ε | aSb | bSa | SS
+
+b) Strings of form {aⁱbʲaⁱ} (5pts)
+S → aSa | B
+B → bB | ε
+
+c) Arithmetic expressions (5pts)
+E → E + T | T
+T → T * F | F
+F → (E) | var
+
+Question 2 (15 points)
+
+For grammar (a) with string "aabb":
+Derivation: S ⇒ SS ⇒ aSbS ⇒ aaSbbS ⇒ aabbs ⇒ aabb
+
+[Parse tree diagram would be shown here]
+
+Part B: Pushdown Automata (35 points)
+
+[Detailed PDA constructions with state diagrams]
+
+Part C: Proofs and Analysis (35 points)
+
+Question 5 (20 points)
+
+Grammar for L = {aⁱbʲcᵏ | i = j or j = k}:
+
+S → S₁ | S₂
+S₁ → aS₁c | B
+B → bBc | ε
+S₂ → aC | bS₂c
+C → bC | ε
+
+Question 6 (15 points)
+
+Proof using pumping lemma:
+Assume L is context-free with pumping length p.
+Consider s = aᵖbᵖcᵖ...
+[Complete proof follows]
+
+Grading Rubric:
+- Grammar correctness: 50%
+- PDA construction: 30%
+- Proof techniques: 20%`
+    },
+    {
+      id: "automata-theory",
+      title: "Automata Theory", 
+      content: `Course 2: Automata Theory
+
+Lecture 1: Finite Automata
+
+1. Introduction to Finite Automata
+
+Finite automata are the simplest computational models we study. They consist of:
+- A finite set of states
+- An input alphabet
+- A transition function
+- An initial state
+- A set of accepting states
+
+Think of a finite automaton as a simple machine that reads input symbols one by one, changes its internal state based on what it reads, and finally accepts or rejects the input based on its final state.
+
+2. Deterministic vs. Nondeterministic Automata
+
+Deterministic Finite Automata (DFA)
+- Exactly one transition for each state-symbol pair
+- Easy to implement and simulate
+- Corresponds directly to regular expressions
+
+Nondeterministic Finite Automata (NFA)
+- Multiple possible transitions for each state-symbol pair
+- Can include ε-transitions (moves without consuming input)
+- Often more intuitive to design
+- Can be converted to equivalent DFA
+
+3. The Subset Construction Algorithm
+
+Every NFA can be converted to an equivalent DFA using the subset construction algorithm:
+
+1. Each state in the DFA corresponds to a set of states in the NFA
+2. The initial state is the ε-closure of the NFA's initial state
+3. Transitions are computed by finding which NFA states are reachable
+4. A DFA state is accepting if it contains any accepting NFA state
+
+4. Minimization of DFAs
+
+Every DFA can be minimized to have the fewest possible states while recognizing the same language.
+
+The minimization algorithm:
+1. Remove unreachable states
+2. Remove dead states (if desired)
+3. Identify and merge equivalent states using the table-filling algorithm
+
+Two states are equivalent if:
+- They're both accepting or both non-accepting
+- For every input symbol, they transition to equivalent states
+
+5. Applications of Finite Automata
+
+Finite automata are used in:
+- Lexical analyzers in compilers
+- Pattern matching algorithms
+- Protocol design and verification
+- Digital circuit design
+- Text processing tools
+
+Lecture 2: Pushdown Automata
+
+1. Introduction to Pushdown Automata
+
+Pushdown automata extend finite automata with a stack, enabling recognition of context-free languages. The stack provides unlimited memory, but with restricted access - you can only read and write at the top.
+
+Components of a PDA:
+- Finite control (like a finite automaton)
+- Input alphabet
+- Stack alphabet
+- Stack (initially containing a special bottom-of-stack symbol)
+- Transition function that can push/pop stack symbols
+
+2. PDA Transitions
+
+A PDA transition has the form:
+(current_state, input_symbol, stack_top) → (new_state, stack_operation)
+
+The stack operation can be:
+- Push a symbol
+- Pop a symbol
+- Replace the top symbol
+
+3. Acceptance by PDAs
+
+There are two equivalent modes of acceptance:
+- Acceptance by final state: Accept if the PDA reaches an accepting state
+- Acceptance by empty stack: Accept if the stack becomes empty
+
+Both modes are equivalent in power - any language accepted by one mode can be accepted by the other.
+
+4. Converting CFGs to PDAs
+
+Every context-free grammar can be converted to an equivalent PDA:
+
+1. Create a single state
+2. Push the start symbol onto the stack
+3. For each production A → α, add a transition that pops A and pushes α
+4. For each terminal symbol a, add a transition that pops a when reading a
+
+5. Deterministic vs. Nondeterministic PDAs
+
+Unlike finite automata, deterministic PDAs (DPDAs) are less powerful than nondeterministic PDAs:
+- DPDAs recognize deterministic context-free languages
+- NPDAs recognize all context-free languages
+- The class of deterministic context-free languages is properly contained in the context-free languages
+
+Lecture 3: Turing Machines
+
+1. Introduction to Turing Machines
+
+Turing machines represent the most powerful computational model in our hierarchy. They consist of:
+- Finite control
+- Infinite tape divided into cells
+- Read/write head that can move left or right
+- Ability to read, write, and move in a single step
+
+Unlike previous models, Turing machines can modify their input and have unlimited memory.
+
+2. Turing Machine Configurations
+
+A configuration specifies:
+- The current state
+- The contents of the tape
+- The position of the head
+
+A computation is a sequence of configurations, where each follows from the previous by a single transition.
+
+3. Acceptance and Recognition
+
+A Turing machine can:
+- Accept: Reach an accepting state
+- Reject: Reach a rejecting state
+- Loop: Run forever without reaching a final state
+
+The language recognized by a Turing machine consists of all strings it accepts.
+
+4. The Church-Turing Thesis
+
+The Church-Turing thesis states that Turing machines capture the notion of "effectively computable" functions. This thesis cannot be proven mathematically, but it's supported by:
+- No computational model has been found that's more powerful than Turing machines
+- Many different models (lambda calculus, recursive functions, etc.) turn out to be equivalent to Turing machines
+
+5. Decidability and the Halting Problem
+
+A language is decidable if there exists a Turing machine that always halts and correctly accepts or rejects every string.
+
+The Halting Problem asks: Given a Turing machine M and input w, does M halt on w?
+
+Theorem: The Halting Problem is undecidable.
+
+Proof (by diagonalization):
+1. Assume there exists a Turing machine H that solves the halting problem
+2. Use H to construct a machine D that leads to a contradiction
+3. Therefore, no such machine H can exist
+
+6. Complexity Classes
+
+Turing machines help us classify computational problems:
+
+P: Problems solvable by a deterministic Turing machine in polynomial time
+NP: Problems solvable by a nondeterministic Turing machine in polynomial time (or verifiable in polynomial time)
+PSPACE: Problems solvable using polynomial space
+EXPTIME: Problems solvable in exponential time
+
+The relationships between these classes (particularly whether P = NP) remain among the most important open questions in theoretical computer science.
+
+7. Variants of Turing Machines
+
+Many variants have been proposed:
+- Multi-tape Turing machines
+- Nondeterministic Turing machines
+- Turing machines with two-way infinite tapes
+- Random access machines
+
+Remarkably, all these variants recognize the same class of languages, providing strong evidence for the Church-Turing thesis.
+
+Applications and Implications
+
+Turing machines are not just theoretical constructs:
+- They provide the mathematical foundation for modern computer science
+- They help us understand the fundamental limits of computation
+- They're essential for analyzing algorithm complexity
+- They inform the design of programming languages and compilers
+
+The study of automata theory gives us deep insights into what can and cannot be computed, and at what cost in terms of time and space resources.`
     }
   ]
 };
