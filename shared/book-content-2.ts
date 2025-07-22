@@ -1,24 +1,14 @@
+import { BookContent } from './book-content';
+
 export const bookContent: BookContent = {
   title: "Mathematical Logic - Book 2", 
-  subtitle: "Automata, Computability, and Complexity",
+  subtitle: "Formal Languages and Computation",
   author: "Zhi Systems",
   sections: [
     {
       id: "section-1",
       title: "Section 1",
-      content: `Logic
-
-Mathematical Logic Track
-
-
-
---- Part 2 ---
-
-
-
-Formal Languages and Computation
-
-Topics covered:
+      content: `Topics covered:
 
 - Formal Language Theory
 

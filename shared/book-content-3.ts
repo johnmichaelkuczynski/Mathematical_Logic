@@ -16,7 +16,7 @@ export const bookContent: BookContent = {
 
 
 
-<h3>Chapter 1: Possible Worlds Semantics</h3>
+Chapter 1: Possible Worlds Semantics
 
 Homework Problems
 
