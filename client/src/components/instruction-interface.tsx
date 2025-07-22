@@ -110,21 +110,21 @@ export default function InstructionInterface({ selectedModel, mathMode = true, i
           </div>
         </form>
         
-        {/* AI Response Display */}
+        {/* AI Response Display - Compact Version */}
         {showResponse && (
-          <div className="mt-6 p-4 bg-muted rounded-lg border">
+          <div className="mt-4 p-3 bg-muted rounded-lg border max-h-32 overflow-y-auto">
             <div className="flex justify-between items-center mb-2">
-              <h3 className="font-semibold text-foreground">AI Response:</h3>
+              <h3 className="font-semibold text-foreground text-sm">AI Response:</h3>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => setShowResponse(false)}
-                className="text-xs"
+                className="text-xs h-6 px-2"
               >
                 Close
               </Button>
             </div>
-            <div className="text-sm text-muted-foreground whitespace-pre-wrap">
+            <div className="text-xs text-muted-foreground whitespace-pre-wrap line-clamp-4">
               {response}
             </div>
           </div>
