@@ -8,7 +8,7 @@ export const bookContent: BookContent = {
     {
       id: "model-theory",
       title: "Model Theory",
-      content: `<h3>Chapter 1: Structures and Interpretations</h3>
+      content: Chapter 1: Structures and Interpretations</h3>
 
 1.1 Introduction to Mathematical Structures
 
