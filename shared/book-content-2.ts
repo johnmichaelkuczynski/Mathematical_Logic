@@ -1,14 +1,17 @@
 import { BookContent } from './book-content';
 
 export const bookContent: BookContent = {
-  title: "Mathematical Logic - Book 2", 
+  title: "Mathematical Logic - Book 2",
   subtitle: "Formal Languages and Computation",
   author: "Zhi Systems",
   sections: [
     {
       id: "section-1",
       title: "Section 1",
-      content: `Topics covered:
+      content: `Logic
+
+
+Topics covered:
 
 - Formal Language Theory
 
