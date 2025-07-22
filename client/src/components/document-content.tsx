@@ -152,8 +152,16 @@ export default function DocumentContent({
       }
       
       // Convert plain text to HTML with proper formatting
-      let processedContent = content
-        // First, escape any existing HTML to prevent double processing
+      // First, preserve section tags before escaping
+      const sectionTags: string[] = [];
+      let processedContent = content.replace(/<section[^>]*>|<\/section>/g, (match) => {
+        const placeholder = `__SECTION_${sectionTags.length}__`;
+        sectionTags.push(match);
+        return placeholder;
+      });
+      
+      // Now escape other HTML but preserve section placeholders
+      processedContent = processedContent
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -225,6 +233,11 @@ export default function DocumentContent({
         })
         .filter(p => p)
         .join('');
+      
+      // Restore section tags
+      sectionTags.forEach((tag, index) => {
+        processedContent = processedContent.replace(`__SECTION_${index}__`, tag);
+      });
       
       if (!mathMode) {
         // Remove LaTeX notation when math mode is off
