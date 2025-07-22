@@ -324,8 +324,8 @@ export default function LivingBook() {
               <NavigationSidebar bookIndex={0} />
             </div>
 
-            {/* Main Content Area - MOBILE FIX: Maximum space, normal on desktop */}
-            <main className="flex-1 max-w-none md:max-w-5xl px-1 md:px-4">
+            {/* Main Content Area - MOBILE FIX: Maximum space, expanded on desktop */}
+            <main className="flex-1 max-w-none px-1 md:px-4">
               {/* Document Content */}
               <DocumentContent 
                 bookIndex={0}
