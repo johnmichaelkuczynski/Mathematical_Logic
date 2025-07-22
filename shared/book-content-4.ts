@@ -6,11 +6,7 @@ export const bookContent: BookContent = {
     {
       id: "section-1",
       title: "Section 1",
-      content: `--- Part 1 ---
-
- Model Theory
-
---- Chapter 1 ---
+      content: `--- Chapter 1 ---
 
 Structures and Interpretations
 
