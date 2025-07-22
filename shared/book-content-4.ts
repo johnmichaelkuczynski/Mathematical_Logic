@@ -1,13 +1,12 @@
 import { BookContent } from './book-content';
 
 export const bookContent: BookContent = {
-  title: "Mathematical Logic - Book 4",
-  subtitle: "Metalogic",
+  title: "Metalogic",
   author: "Zhi Systems",
   sections: [
     {
-      id: "model-theory",
-      title: "Model Theory",
+      id: "section-1",
+      title: "Section 1",
       content: `Chapter 1: Structures and Interpretations
 
 1.1 Introduction to Mathematical Structures
@@ -22,7 +21,7 @@ export const bookContent: BookContent = {
 
 1.6 Elementary Properties of Structures
 
-<h4>Homework: Structures and Interpretations</h4>
+Homework: Structures and Interpretations
 
 Solutions to Chapter 1 Homework
 
@@ -42,7 +41,7 @@ Chapter 2: Elementary Equivalence
 
 2.7 Applications to Classical Structures
 
-<h4>Homework: Elementary Equivalence</h4>
+Homework: Elementary Equivalence
 
 Solutions to Chapter 2 Homework
 
@@ -62,7 +61,7 @@ Chapter 3: Löwenheim-Skolem Theorems
 
 3.7 Variations and Generalizations
 
-<h4>Homework: Löwenheim-Skolem Theorems</h4>
+Homework: Löwenheim-Skolem Theorems
 
 Solutions to Chapter 3 Homework
 
@@ -82,14 +81,11 @@ Chapter 4: Completeness and Compactness
 
 4.7 Limitations and Counterexamples
 
-<h4>Homework: Completeness and Compactness</h4>
+Homework: Completeness and Compactness
 
-Solutions to Chapter 4 Homework`
-    },
-    {
-      id: "proof-theory",
-      title: "Proof Theory",
-      content: `Chapter 5: Sequent Calculus
+Solutions to Chapter 4 Homework
+
+Chapter 5: Sequent Calculus
 
 5.1 Introduction to Proof Theory
 
@@ -97,7 +93,7 @@ Solutions to Chapter 4 Homework`
 
 5.3 Properties of Sequent Derivations
 
-<h4>Homework: Sequent Calculus</h4>
+Homework: Sequent Calculus
 
 Solutions to Chapter 5 Homework
 
@@ -113,7 +109,7 @@ Chapter 6: Cut Elimination
 
 6.5 Applications of Cut Elimination
 
-<h4>Homework: Cut Elimination</h4>
+Homework: Cut Elimination
 
 Solutions to Chapter 6 Homework
 
@@ -131,7 +127,7 @@ Chapter 7: Normalization
 
 7.6 Extensions and Limitations
 
-<h4>Homework: Normalization</h4>
+Homework: Normalization
 
 Solutions to Chapter 7 Homework
 
@@ -151,14 +147,11 @@ Chapter 8: Consistency Proofs
 
 8.7 Applications and Examples
 
-<h4>Homework: Consistency Proofs</h4>
+Homework: Consistency Proofs
 
-Solutions to Chapter 8 Homework`
-    },
-    {
-      id: "recursion-theory",
-      title: "Recursion Theory",
-      content: `Chapter 9: Recursive Functions
+Solutions to Chapter 8 Homework
+
+Chapter 9: Recursive Functions
 
 9.1 Introduction to Recursive Functions
 
@@ -174,7 +167,7 @@ Solutions to Chapter 8 Homework`
 
 9.7 Limitations of Primitive Recursion
 
-<h4>Homework: Recursive Functions</h4>
+Homework: Recursive Functions
 
 Solutions to Chapter 9 Homework
 
@@ -194,7 +187,7 @@ Chapter 10: Turing Computability
 
 10.7 Encoding and Representation
 
-<h4>Homework: Turing Computability</h4>
+Homework: Turing Computability
 
 Solutions to Chapter 10 Homework
 
@@ -214,7 +207,7 @@ Chapter 11: Undecidability
 
 11.7 Undecidability in Other Areas
 
-<h4>Homework: Undecidability</h4>
+Homework: Undecidability
 
 Solutions to Chapter 11 Homework
 
@@ -234,14 +227,11 @@ Chapter 12: Recursively Enumerable Sets
 
 12.7 Production Functions and Universal Sets
 
-<h4>Homework: Recursively Enumerable Sets</h4>
+Homework: Recursively Enumerable Sets
 
-Solutions to Chapter 12 Homework`
-    },
-    {
-      id: "godels-results",
-      title: "Gödel's Results",
-      content: `Chapter 13: Completeness Theorem
+Solutions to Chapter 12 Homework
+
+Chapter 13: Completeness Theorem
 
 13.1 Introduction to Completeness
 
@@ -257,7 +247,7 @@ Solutions to Chapter 12 Homework`
 
 13.7 Applications and Consequences
 
-<h4>Homework: Completeness Theorem</h4>
+Homework: Completeness Theorem
 
 Solutions to Chapter 13 Homework
 
@@ -277,7 +267,7 @@ Chapter 14: First Incompleteness Theorem
 
 14.7 Applications and Extensions
 
-<h4>Homework: First Incompleteness Theorem</h4>
+Homework: First Incompleteness Theorem
 
 Solutions to Chapter 14 Homework
 
@@ -297,7 +287,7 @@ Chapter 15: Second Incompleteness Theorem
 
 15.7 Applications and Meta-Mathematics
 
-<h4>Homework: Second Incompleteness Theorem</h4>
+Homework: Second Incompleteness Theorem
 
 Solutions to Chapter 15 Homework
 
@@ -317,7 +307,7 @@ Chapter 16: Tarski's Undefinability Theorem
 
 16.7 Related Results
 
-<h4>Homework: Tarski's Undefinability Theorem</h4>
+Homework: Tarski's Undefinability Theorem
 
 Solutions to Chapter 16 Homework`
     }
