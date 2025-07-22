@@ -168,13 +168,23 @@ export default function NavigationSidebar() {
         const contentArea = document.querySelector('[data-document-content]');
         if (contentArea) {
           const allElements = contentArea.querySelectorAll('h1, h2, h3, p');
+          let foundElements = [];
+          
+          // Collect all matching elements
           for (let i = 0; i < allElements.length; i++) {
             const el = allElements[i];
             if (el.textContent?.includes(searchText)) {
-              element = el as HTMLElement;
-              console.log(`Found element by text search: ${el.tagName}`);
-              break;
+              foundElements.push(el);
             }
+          }
+          
+          // Skip the first match (likely table of contents) if multiple matches exist
+          if (foundElements.length > 1) {
+            element = foundElements[1] as HTMLElement;
+            console.log(`Found element by text search (skipping ToC): ${element.tagName}`);
+          } else if (foundElements.length === 1) {
+            element = foundElements[0] as HTMLElement;
+            console.log(`Found element by text search: ${element.tagName}`);
           }
         }
       }
