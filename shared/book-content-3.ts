@@ -8,15 +8,9 @@ export const bookContent: BookContent = {
     {
       id: "modal-logic",
       title: "Modal Logic",
-      content: `
+      content: `<a id="modal-logic"></a>
 
-
-
-
-
-
-
-Chapter 1: Possible Worlds Semantics
+<a id="basic-modal-operators"></a>Chapter 1: Possible Worlds Semantics
 
 Homework Problems
 
@@ -24,19 +18,9 @@ Solutions
 
 
 
-<section id="chapter-2-modal-systems">--- Chapter 2 ---
+<a id="modal-logic-k"></a><a id="common-modal-systems"></a>--- Chapter 2 ---
 
- Different Modal Systems (K, T, S4, S5)</section>
-
-Homework Problems
-
-Solutions
-
-
-
-<section id="chapter-3-temporal">--- Chapter 3 ---
-
- Temporal Logic</section>
+ Different Modal Systems (K, T, S4, S5)
 
 Homework Problems
 
@@ -44,9 +28,9 @@ Solutions
 
 
 
-<section id="chapter-4-epistemic">--- Chapter 4 ---
+<a id="temporal-logic"></a><a id="linear-temporal-logic"></a><a id="branching-time-logic"></a><a id="temporal-applications"></a>--- Chapter 3 ---
 
- Epistemic Logic</section>
+ Temporal Logic
 
 Homework Problems
 
@@ -54,13 +38,21 @@ Solutions
 
 
 
---- Part 2 ---
+<a id="modal-applications"></a><a id="completeness-decidability"></a>--- Chapter 4 ---
+
+ Epistemic Logic
+
+Homework Problems
+
+Solutions
+
+
+
+<a id="non-classical-logic"></a>--- Part 2 ---
 
  Non-Classical Logics
 
-
-
---- Chapter 5 ---
+<a id="many-valued-logic"></a>--- Chapter 5 ---
 
  Many-Valued Logics
 
@@ -80,7 +72,7 @@ Solutions
 
 
 
---- Chapter 7 ---
+<a id="intuitionistic-logic"></a>--- Chapter 7 ---
 
  Intuitionistic Logic
 
@@ -90,19 +82,9 @@ Solutions
 
 
 
-<section id="chapter-8-linear">--- Chapter 8 ---
+<a id="paraconsistent-logic"></a><a id="linear-logic"></a>--- Chapter 8 ---
 
- Linear Logic</section>
-
-Homework Problems
-
-Solutions
-
-
-
-<section id="chapter-9-relevance">--- Chapter 9 ---
-
- Relevance Logic</section>
+ Linear Logic
 
 Homework Problems
 
@@ -110,7 +92,17 @@ Solutions
 
 
 
---- Part 1 ---
+<a id="relevance-logic"></a><a id="quantum-logic"></a><a id="sat-solving"></a><a id="description-logic"></a><a id="reverse-mathematics"></a>--- Chapter 9 ---
+
+ Relevance Logic
+
+Homework Problems
+
+Solutions
+
+
+
+<a id="higher-order-logic"></a><a id="second-order-logic"></a><a id="expressive-power"></a><a id="type-theory"></a><a id="higher-order-applications"></a><a id="book3-proof-theory"></a><a id="book3-sequent-calculus"></a><a id="natural-deduction-advanced"></a><a id="ordinal-analysis"></a><a id="computational-logic"></a><a id="automated-theorem-proving"></a><a id="logic-programming"></a><a id="model-checking"></a><a id="model-checking-computational"></a><a id="interactive-theorem-provers"></a>--- Part 1 ---
 
  Modal Logic
 
