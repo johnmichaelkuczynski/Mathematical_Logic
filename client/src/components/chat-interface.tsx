@@ -295,6 +295,20 @@ export default function ChatInterface({ selectedModel, mathMode = true, selected
         {/* Chat Messages */}
         <ScrollArea className="flex-1 overflow-y-auto min-h-0">
           <div className="p-4 space-y-4">
+            {/* Friendly greeting when no messages */}
+            {(!chatHistory || chatHistory.length === 0) && (
+              <div className="bg-blue-50 rounded-lg p-4 border border-blue-200">
+                <div className="flex items-start space-x-2">
+                  <Bot className="text-primary mt-1 w-5 h-5" />
+                  <div className="flex-1">
+                    <p className="text-base text-foreground">
+                      Hello! This is a fully interactive text. Highlight any text to discuss, rewrite, or generate tests/study guides. 
+                      I'm here to help you understand and explore the content in depth.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
             {(chatHistory as ChatMessage[]).map((chat: ChatMessage) => (
                 <div key={chat.id} className="space-y-2">
                   {/* User Message */}
