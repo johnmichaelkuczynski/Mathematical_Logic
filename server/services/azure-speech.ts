@@ -24,10 +24,20 @@ export class AzureSpeechService {
     const endpointMatch = process.env.AZURE_SPEECH_ENDPOINT.match(/https:\/\/([^.]+)\.tts\.speech\.microsoft\.com/);
     const region = endpointMatch ? endpointMatch[1] : 'eastus';
 
+    // Ensure the endpoint has the correct format for TTS API
+    let endpoint = process.env.AZURE_SPEECH_ENDPOINT;
+    if (!endpoint.includes('tts.speech.microsoft.com')) {
+      // If endpoint doesn't include TTS path, construct it
+      endpoint = `https://${region}.tts.speech.microsoft.com/`;
+    }
+    if (!endpoint.endsWith('/')) {
+      endpoint += '/';
+    }
+
     this.config = {
       key: process.env.AZURE_SPEECH_KEY,
       region: region,
-      endpoint: process.env.AZURE_SPEECH_ENDPOINT
+      endpoint: endpoint
     };
   }
 
@@ -36,7 +46,7 @@ export class AzureSpeechService {
       // Create SSML from text
       const ssml = this.createSSML(text, voice);
 
-      const response = await fetch(`${this.config.endpoint}/cognitiveservices/v1`, {
+      const response = await fetch(`${this.config.endpoint}cognitiveservices/v1`, {
         method: 'POST',
         headers: {
           'Ocp-Apim-Subscription-Key': this.config.key,
