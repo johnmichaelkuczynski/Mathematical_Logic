@@ -5,6 +5,39 @@ interface SpeechToTextResult {
   confidence?: number;
 }
 
+// Azure Speech Service implementation
+export async function transcribeWithAzure(audioBuffer: Buffer): Promise<SpeechToTextResult> {
+  if (!process.env.AZURE_SPEECH_KEY || !process.env.AZURE_SPEECH_ENDPOINT) {
+    throw new Error("Azure Speech Service not configured - missing AZURE_SPEECH_KEY or AZURE_SPEECH_ENDPOINT");
+  }
+
+  try {
+    const response = await fetch(`${process.env.AZURE_SPEECH_ENDPOINT}/speechtotext/v3.1/transcriptions`, {
+      method: 'POST',
+      headers: {
+        'Ocp-Apim-Subscription-Key': process.env.AZURE_SPEECH_KEY,
+        'Content-Type': 'audio/wav',
+        'Accept': 'application/json'
+      },
+      body: audioBuffer
+    });
+
+    if (!response.ok) {
+      throw new Error(`Azure Speech API error: ${response.status} ${response.statusText}`);
+    }
+
+    const result = await response.json();
+    
+    return {
+      text: result.DisplayText || result.RecognitionStatus === 'Success' ? result.DisplayText : '',
+      confidence: result.Confidence || 0.95
+    };
+  } catch (error) {
+    console.error('Azure Speech transcription error:', error);
+    throw new Error(`Azure Speech transcription failed: ${error instanceof Error ? error.message : String(error)}`);
+  }
+}
+
 // AssemblyAI implementation
 export async function transcribeWithAssemblyAI(audioBuffer: Buffer): Promise<SpeechToTextResult> {
   if (!process.env.ASSEMBLYAI_API_KEY) {
@@ -60,7 +93,7 @@ export async function transcribeWithAssemblyAI(audioBuffer: Buffer): Promise<Spe
     };
   } catch (error) {
     console.error('AssemblyAI transcription error:', error);
-    throw new Error(`Speech transcription failed: ${error.message}`);
+    throw new Error(`Speech transcription failed: ${error instanceof Error ? error.message : String(error)}`);
   }
 }
 
@@ -128,24 +161,41 @@ export async function transcribeWithGladia(audioBuffer: Buffer): Promise<SpeechT
     };
   } catch (error) {
     console.error('Gladia transcription error:', error);
-    throw new Error(`Speech transcription failed: ${error.message}`);
+    throw new Error(`Speech transcription failed: ${error instanceof Error ? error.message : String(error)}`);
   }
 }
 
 // Main transcription function with fallback
 export async function transcribeAudio(audioBuffer: Buffer): Promise<SpeechToTextResult> {
   try {
-    // Try AssemblyAI first
+    // Try Azure Speech first if configured
+    if (process.env.AZURE_SPEECH_KEY && process.env.AZURE_SPEECH_ENDPOINT) {
+      return await transcribeWithAzure(audioBuffer);
+    }
+    
+    // Fall back to AssemblyAI
     return await transcribeWithAssemblyAI(audioBuffer);
   } catch (error) {
-    console.log('AssemblyAI failed, trying Gladia fallback:', error.message);
+    console.log('Primary speech service failed, trying fallbacks:', error instanceof Error ? error.message : String(error));
     
     try {
-      // Fall back to Gladia
-      return await transcribeWithGladia(audioBuffer);
-    } catch (gladiaError) {
-      console.error('Both speech services failed:', gladiaError.message);
-      throw new Error('Speech recognition unavailable');
+      // Try AssemblyAI if Azure was primary
+      if (process.env.AZURE_SPEECH_KEY && process.env.AZURE_SPEECH_ENDPOINT) {
+        return await transcribeWithAssemblyAI(audioBuffer);
+      } else {
+        // Fall back to Gladia if AssemblyAI was primary
+        return await transcribeWithGladia(audioBuffer);
+      }
+    } catch (secondError) {
+      console.log('Second fallback failed, trying final option:', secondError instanceof Error ? secondError.message : String(secondError));
+      
+      try {
+        // Final fallback to Gladia
+        return await transcribeWithGladia(audioBuffer);
+      } catch (gladiaError) {
+        console.error('All speech services failed:', gladiaError instanceof Error ? gladiaError.message : String(gladiaError));
+        throw new Error('Speech recognition unavailable');
+      }
     }
   }
 }
