@@ -4,6 +4,7 @@ import { createServer, type Server } from "http";
 import session from "express-session";
 import { storage } from "./storage";
 import { generateAIResponse, generateRewrite, generatePassageExplanation, generatePassageDiscussionResponse, generateQuiz, generateStudyGuide, generateStudentTest } from "./services/ai-models";
+import { podcastGenerator } from "./services/podcast-generator";
 
 import { getFullDocumentContent } from "./services/document-processor";
 
@@ -11,7 +12,7 @@ import { generatePDF } from "./services/pdf-generator";
 import { transcribeAudio } from "./services/speech-service";
 import { register, login, createSession, getUserFromSession, canAccessFeature, getPreviewResponse, isAdmin, hashPassword } from "./auth";
 import { createPaypalOrder, capturePaypalOrder, loadPaypalDefault, verifyPaypalTransaction } from "./safe-paypal";
-import { chatRequestSchema, instructionRequestSchema, rewriteRequestSchema, quizRequestSchema, studyGuideRequestSchema, studentTestRequestSchema, submitTestRequestSchema, registerRequestSchema, loginRequestSchema, purchaseRequestSchema, type AIModel } from "@shared/schema";
+import { chatRequestSchema, instructionRequestSchema, rewriteRequestSchema, quizRequestSchema, studyGuideRequestSchema, studentTestRequestSchema, submitTestRequestSchema, registerRequestSchema, loginRequestSchema, purchaseRequestSchema, insertPodcastSchema, type AIModel } from "@shared/schema";
 import multer from "multer";
 
 declare module 'express-session' {
@@ -1204,6 +1205,80 @@ FEEDBACK: [explanation focusing on content accuracy]`;
       feedback
     };
   }
+
+  // Podcast generation endpoint with authentication
+  app.post("/api/generate-podcast", async (req, res) => {
+    try {
+      const { sourceText, customInstructions, isDefaultMode, voice, chunkIndex, model } = req.body;
+      const user = await getCurrentUser(req);
+      
+      if (!sourceText || !model) {
+        return res.status(400).json({ error: "Missing required fields: sourceText, model" });
+      }
+
+      const podcastResult = await podcastGenerator.generatePodcast({
+        sourceText,
+        model,
+        isDefaultMode: isDefaultMode !== false, // Default to true
+        customInstructions,
+        voice: voice || 'en-US-JennyNeural'
+      });
+      
+      // Check if user has access to full features
+      let script = podcastResult.script;
+      let audioUrl = podcastResult.audioUrl;
+      let isPreview = false;
+      
+      if (!canAccessFeature(user)) {
+        script = podcastResult.previewScript || script.substring(0, 200) + '...\n\n[Preview only - Register to access full podcast]';
+        audioUrl = podcastResult.previewAudioUrl;
+        isPreview = true;
+      } else {
+        // Deduct 5 credits for full podcast (more expensive due to audio generation)
+        if (!isAdmin(user)) {
+          await storage.updateUserCredits(user!.id, user!.credits - 5);
+        }
+      }
+      
+      const savedPodcast = await storage.createPodcast({
+        sourceText,
+        script: podcastResult.script,
+        customInstructions: customInstructions || null,
+        audioUrl: podcastResult.audioUrl || null,
+        model,
+        chunkIndex,
+        isDefaultMode: isDefaultMode !== false
+      });
+      
+      res.json({ 
+        podcast: {
+          id: savedPodcast.id,
+          script,
+          audioUrl,
+          isDefaultMode: isDefaultMode !== false,
+          timestamp: savedPodcast.timestamp
+        },
+        isPreview 
+      });
+    } catch (error) {
+      console.error("Podcast generation error:", error);
+      res.status(500).json({ error: error instanceof Error ? error.message : "Failed to generate podcast" });
+    }
+  });
+
+  // Get podcasts endpoint
+  app.get("/api/podcasts", async (req, res) => {
+    try {
+      const podcasts = await storage.getPodcasts();
+      res.json(podcasts);
+    } catch (error) {
+      console.error("Error fetching podcasts:", error);
+      res.status(500).json({ error: error instanceof Error ? error.message : "Failed to fetch podcasts" });
+    }
+  });
+
+  // Serve audio files statically
+  app.use('/audio', express.static('dist/public/audio'));
 
   const httpServer = createServer(app);
   return httpServer;

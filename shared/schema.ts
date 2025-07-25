@@ -100,6 +100,18 @@ export const testResults = pgTable("test_results", {
   completedAt: timestamp("completed_at").defaultNow().notNull(),
 });
 
+export const podcasts = pgTable("podcasts", {
+  id: serial("id").primaryKey(),
+  sourceText: text("source_text").notNull(),
+  customInstructions: text("custom_instructions"),
+  script: text("script").notNull(),
+  audioUrl: text("audio_url"),
+  model: text("model").notNull(),
+  chunkIndex: integer("chunk_index"),
+  isDefaultMode: boolean("is_default_mode").default(true).notNull(),
+  timestamp: timestamp("timestamp").defaultNow().notNull(),
+});
+
 
 
 
@@ -150,6 +162,16 @@ export const insertStudentTestSchema = createInsertSchema(studentTests).pick({
   test: true,
   model: true,
   chunkIndex: true,
+});
+
+export const insertPodcastSchema = createInsertSchema(podcasts).pick({
+  sourceText: true,
+  customInstructions: true,
+  script: true,
+  audioUrl: true,
+  model: true,
+  chunkIndex: true,
+  isDefaultMode: true,
 });
 
 export const insertUserSchema = createInsertSchema(users).pick({
