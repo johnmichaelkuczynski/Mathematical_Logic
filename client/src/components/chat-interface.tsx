@@ -204,7 +204,7 @@ export default function ChatInterface({ selectedModel, mathMode = true, selected
       <html>
       <head>
         <meta charset="utf-8">
-        <title>AI Response - Living Book</title>
+        <title>AI Response - NEWMATHEMATICALLOGIC</title>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
         <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
@@ -257,7 +257,7 @@ export default function ChatInterface({ selectedModel, mathMode = true, selected
     }
 
     try {
-      await emailContent(contentToEmail, emailAddress, "AI Response from Living Book");
+      await emailContent(contentToEmail, emailAddress, "AI Response from NEWMATHEMATICALLOGIC");
       toast({ title: "Email sent successfully" });
       setEmailAddress("");
       setEmailDialogOpen(false);
