@@ -8,43 +8,181 @@ export const bookContent: BookContent = {
     {
       id: "modal-logic",
       title: "Modal Logic",
-      content: `
-<p><b>Topics covered:</b></p>
+      content: `Topics covered:
 
-<p>- Modal Logic</p>
-<p style="margin-left: 2rem;">* Possible worlds semantics</p>
-<p style="margin-left: 2rem;">* Kripke frames and models</p>
-<p style="margin-left: 2rem;">* Normal modal logics (K, T, S4, S5)</p>
-<p style="margin-left: 2rem;">* Accessibility relations</p>
+- Modal Logic
 
-<p>- Temporal Logic</p>
-<p style="margin-left: 2rem;">* Linear temporal logic (LTL)</p>
-<p style="margin-left: 2rem;">* Computation tree logic (CTL)</p>
-<p style="margin-left: 2rem;">* Model checking applications</p>
+ * Possible worlds semantics
 
-<p>- Higher-Order Logic</p>
-<p style="margin-left: 2rem;">* Second-order logic</p>
-<p style="margin-left: 2rem;">* Type theory foundations</p>
-<p style="margin-left: 2rem;">* Lambda calculus extensions</p>
+ * Kripke frames and models
 
-<p>- Non-Classical Logic</p>
-<p style="margin-left: 2rem;">* Intuitionistic logic</p>
-<p style="margin-left: 2rem;">* Many-valued logic</p>
-<p style="margin-left: 2rem;">* Paraconsistent logic</p>
+ * Normal modal logics (K, T, S4, S5)
 
-<p>- Advanced Proof Theory</p>
-<p style="margin-left: 2rem;">* Natural deduction systems</p>
-<p style="margin-left: 2rem;">* Sequent calculus</p>
-<p style="margin-left: 2rem;">* Cut elimination</p>
+ * Accessibility relations
 
-<p>- Computational Logic</p>
-<p style="margin-left: 2rem;">* Logic programming</p>
-<p style="margin-left: 2rem;">* Automated theorem proving</p>
-<p style="margin-left: 2rem;">* SAT solvers and SMT</p>
+- Temporal Logic
 
-<br/>
+ * Linear temporal logic (LTL)
 
-<h3>Chapter 1: Possible Worlds Semantics</h3>
+ * Computation tree logic (CTL)
+
+ * Model checking applications
+
+- Higher-Order Logic
+
+ * Second-order logic
+
+ * Type theory foundations
+
+ * Lambda calculus extensions
+
+- Non-Classical Logic
+
+ * Intuitionistic logic
+
+ * Many-valued logic
+
+ * Paraconsistent logic
+
+- Advanced Proof Theory
+
+ * Natural deduction systems
+
+ * Sequent calculus
+
+ * Cut elimination
+
+- Computational Logic
+
+ * Logic programming
+
+ * Automated theorem proving
+
+ * SAT solvers and SMT
+
+Table of Contents
+
+Course 1 Modal Logic
+
+Lecture 1: Possible Worlds Semantics
+
+Homework Assignment 1: Possible Worlds Semantics
+
+Answer Key: Possible Worlds Semantics Homework
+
+Lecture 2: Kripke Frames and Models
+
+Homework Assignment 2: Kripke Frames and Models
+
+Answer Key: Kripke Frames and Models Homework
+
+Lecture 3: Normal Modal Logics (K, T, S4, S5)
+
+Homework Assignment 3: Normal Modal Logics
+
+Answer Key: Normal Modal Logics Homework
+
+Course 2 Temporal Logic
+
+Lecture 1: Linear Temporal Logic (LTL)
+
+Homework Assignment 1: Linear Temporal Logic
+
+Answer Key: Linear Temporal Logic Homework
+
+Lecture 2: Computation Tree Logic (CTL)
+
+Homework Assignment 2: Computation Tree Logic
+
+Answer Key: Computation Tree Logic Homework
+
+Lecture 3: Model Checking Applications
+
+Homework Assignment 3: Model Checking
+
+Answer Key: Model Checking Homework
+
+Course 3 Higher-Order Logic
+
+Lecture 1: Second-Order Logic
+
+Homework Assignment 1: Second-Order Logic
+
+Answer Key: Second-Order Logic Homework
+
+Lecture 2: Type Theory Foundations
+
+Homework Assignment 2: Type Theory
+
+Answer Key: Type Theory Homework
+
+Lecture 3: Lambda Calculus Extensions
+
+Homework Assignment 3: Lambda Calculus Extensions
+
+Answer Key: Lambda Calculus Extensions Homework
+
+Course 4 Non-Classical Logic
+
+Lecture 1: Intuitionistic Logic
+
+Homework Assignment 1: Intuitionistic Logic
+
+Answer Key: Intuitionistic Logic Homework
+
+Lecture 2: Many-Valued Logic
+
+Homework Assignment 2: Many-Valued Logic
+
+Answer Key: Many-Valued Logic Homework
+
+Lecture 3: Paraconsistent Logic
+
+Homework Assignment 3: Paraconsistent Logic
+
+Answer Key: Paraconsistent Logic Homework
+
+Course 5 Advanced Proof Theory
+
+Lecture 1: Natural Deduction Systems
+
+Homework Assignment 1: Natural Deduction Systems
+
+Answer Key: Natural Deduction Systems Homework
+
+Lecture 2: Sequent Calculus
+
+Homework Assignment 2: Sequent Calculus
+
+Answer Key: Sequent Calculus Homework
+
+Lecture 3: Cut Elimination
+
+Homework Assignment 3: Cut Elimination
+
+Answer Key: Cut Elimination Homework
+
+Course 6 Computational Logic
+
+Lecture 1: Logic Programming
+
+Homework Assignment 1: Logic Programming
+
+Answer Key: Logic Programming Homework
+
+Lecture 2: Automated Theorem Proving
+
+Homework Assignment 2: Automated Theorem Proving
+
+Answer Key: Automated Theorem Proving Homework
+
+Lecture 3: SAT Solvers and SMT
+
+Homework Assignment 3: SAT Solvers and SMT
+
+Answer Key: SAT Solvers and SMT Homework
+
+Chapter 1: Possible Worlds Semantics
 
  Possible Worlds Semantics
 

@@ -8,38 +8,157 @@ export const bookContent: BookContent = {
     {
       id: "section-1",
       title: "Section 1",
-      content: `
-<p><b>Topics covered:</b></p>
+      content: `Topics covered:
 
-<p>- Model Theory</p>
-<p style="margin-left: 2rem;">* Structures and interpretations</p>
-<p style="margin-left: 2rem;">* Elementary equivalence</p>
-<p style="margin-left: 2rem;">* Löwenheim-Skolem theorems</p>
-<p style="margin-left: 2rem;">* Compactness theorem</p>
+- Model Theory
 
-<p>- Proof Theory</p>
-<p style="margin-left: 2rem;">* Formal proofs and derivations</p>
-<p style="margin-left: 2rem;">* Completeness and soundness</p>
-<p style="margin-left: 2rem;">* Cut elimination</p>
-<p style="margin-left: 2rem;">* Herbrand's theorem</p>
+ * Structures and interpretations
 
-<p>- Recursion Theory</p>
-<p style="margin-left: 2rem;">* Computable functions</p>
-<p style="margin-left: 2rem;">* Decidability</p>
-<p style="margin-left: 2rem;">* Turing machines</p>
-<p style="margin-left: 2rem;">* Recursive enumerability</p>
+ * Elementary equivalence
 
-<p>- Gödel's Results</p>
-<p style="margin-left: 2rem;">* First incompleteness theorem</p>
-<p style="margin-left: 2rem;">* Second incompleteness theorem</p>
-<p style="margin-left: 2rem;">* Arithmetization of syntax</p>
-<p style="margin-left: 2rem;">* Self-reference and diagonalization</p>
+ * Löwenheim-Skolem theorems
 
-<br/>
+ * Compactness theorem
 
-<h3>Part 1: Model Theory</h3>
+- Proof Theory
 
-<h4>Chapter 1: Structures and Interpretations</h4>
+ * Formal proofs and derivations
+
+ * Completeness and soundness
+
+ * Cut elimination
+
+ * Herbrand's theorem
+
+- Recursion Theory
+
+ * Computable functions
+
+ * Decidability
+
+ * Turing machines
+
+ * Recursive enumerability
+
+- Gödel's Results
+
+ * First incompleteness theorem
+
+ * Second incompleteness theorem
+
+ * Arithmetization of syntax
+
+ * Self-reference and diagonalization
+
+Table of Contents
+
+Course 1 Model Theory
+
+Lecture 1: Structures and Interpretations
+
+Homework Assignment 1: Structures and Interpretations
+
+Answer Key: Structures and Interpretations Homework
+
+Lecture 2: Elementary Equivalence
+
+Homework Assignment 2: Elementary Equivalence
+
+Answer Key: Elementary Equivalence Homework
+
+Lecture 3: Löwenheim-Skolem Theorems
+
+Homework Assignment 3: Löwenheim-Skolem Theorems
+
+Answer Key: Löwenheim-Skolem Theorems Homework
+
+Lecture 4: Compactness Theorem
+
+Homework Assignment 4: Compactness Theorem
+
+Answer Key: Compactness Theorem Homework
+
+Course 2 Proof Theory
+
+Lecture 1: Formal Proofs and Derivations
+
+Homework Assignment 1: Formal Proofs and Derivations
+
+Answer Key: Formal Proofs and Derivations Homework
+
+Lecture 2: Completeness and Soundness
+
+Homework Assignment 2: Completeness and Soundness
+
+Answer Key: Completeness and Soundness Homework
+
+Lecture 3: Cut Elimination
+
+Homework Assignment 3: Cut Elimination
+
+Answer Key: Cut Elimination Homework
+
+Lecture 4: Herbrand's Theorem
+
+Homework Assignment 4: Herbrand's Theorem
+
+Answer Key: Herbrand's Theorem Homework
+
+Course 3 Recursion Theory
+
+Lecture 1: Computable Functions
+
+Homework Assignment 1: Computable Functions
+
+Answer Key: Computable Functions Homework
+
+Lecture 2: Decidability
+
+Homework Assignment 2: Decidability
+
+Answer Key: Decidability Homework
+
+Lecture 3: Turing Machines
+
+Homework Assignment 3: Turing Machines
+
+Answer Key: Turing Machines Homework
+
+Lecture 4: Recursive Enumerability
+
+Homework Assignment 4: Recursive Enumerability
+
+Answer Key: Recursive Enumerability Homework
+
+Course 4 Gödel's Results
+
+Lecture 1: First Incompleteness Theorem
+
+Homework Assignment 1: First Incompleteness Theorem
+
+Answer Key: First Incompleteness Theorem Homework
+
+Lecture 2: Second Incompleteness Theorem
+
+Homework Assignment 2: Second Incompleteness Theorem
+
+Answer Key: Second Incompleteness Theorem Homework
+
+Lecture 3: Arithmetization of Syntax
+
+Homework Assignment 3: Arithmetization of Syntax
+
+Answer Key: Arithmetization of Syntax Homework
+
+Lecture 4: Self-Reference and Diagonalization
+
+Homework Assignment 4: Self-Reference and Diagonalization
+
+Answer Key: Self-Reference and Diagonalization Homework
+
+Part 1: Model Theory
+
+Chapter 1: Structures and Interpretations
 
 <p>1.1 Introduction to Mathematical Structures</p>
 
