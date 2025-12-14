@@ -9,51 +9,40 @@ export const bookContent: BookContent = {
       id: "modal-logic",
       title: "Modal Logic",
       content: `
-<section id="topics-covered">
-<h2>TOPICS COVERED IN THIS BOOK</h2>
+<p><strong>Topics covered:</strong></p>
 
-• Modal Logic - Possible Worlds Semantics, Kripke Frames, Normal Modal Logics
-• Temporal Logic - Linear and Branching Time, Temporal Operators, Model Checking
-• Higher-Order Logic - Second-Order Logic, Type Theory, Lambda Calculus Extensions
-• Non-Classical Logic - Intuitionistic Logic, Many-Valued Logic, Paraconsistent Logic
-• Advanced Proof Theory - Natural Deduction, Sequent Calculus, Cut Elimination
-• Computational Logic - Logic Programming, Automated Theorem Proving, SAT Solvers
+<p>- Modal Logic</p>
+<p class="ml-8">* Possible worlds semantics</p>
+<p class="ml-8">* Kripke frames and models</p>
+<p class="ml-8">* Normal modal logics (K, T, S4, S5)</p>
+<p class="ml-8">* Accessibility relations</p>
 
-</section>
+<p>- Temporal Logic</p>
+<p class="ml-8">* Linear temporal logic (LTL)</p>
+<p class="ml-8">* Computation tree logic (CTL)</p>
+<p class="ml-8">* Model checking applications</p>
 
-<section id="table-of-contents">
-<h2>TABLE OF CONTENTS</h2>
+<p>- Higher-Order Logic</p>
+<p class="ml-8">* Second-order logic</p>
+<p class="ml-8">* Type theory foundations</p>
+<p class="ml-8">* Lambda calculus extensions</p>
 
-PART I: MODAL LOGIC
-  Chapter 1: Possible Worlds Semantics
-  Chapter 2: Normal Modal Logics (K, T, S4, S5)
+<p>- Non-Classical Logic</p>
+<p class="ml-8">* Intuitionistic logic</p>
+<p class="ml-8">* Many-valued logic</p>
+<p class="ml-8">* Paraconsistent logic</p>
 
-PART II: TEMPORAL LOGIC
-  Chapter 3: Linear Temporal Logic (LTL)
-  Chapter 4: Computation Tree Logic (CTL)
-  Chapter 5: Model Checking Applications
+<p>- Advanced Proof Theory</p>
+<p class="ml-8">* Natural deduction systems</p>
+<p class="ml-8">* Sequent calculus</p>
+<p class="ml-8">* Cut elimination</p>
 
-PART III: HIGHER-ORDER LOGIC
-  Chapter 6: Second-Order Logic
-  Chapter 7: Type Theory Foundations
-  Chapter 8: Lambda Calculus and Extensions
+<p>- Computational Logic</p>
+<p class="ml-8">* Logic programming</p>
+<p class="ml-8">* Automated theorem proving</p>
+<p class="ml-8">* SAT solvers and SMT</p>
 
-PART IV: NON-CLASSICAL LOGIC
-  Chapter 9: Intuitionistic Logic
-  Chapter 10: Many-Valued Logic
-  Chapter 11: Paraconsistent and Relevant Logic
-
-PART V: ADVANCED PROOF THEORY
-  Chapter 12: Natural Deduction Systems
-  Chapter 13: Sequent Calculus
-  Chapter 14: Cut Elimination and Normalization
-
-PART VI: COMPUTATIONAL LOGIC
-  Chapter 15: Logic Programming (Prolog)
-  Chapter 16: Automated Theorem Proving
-  Chapter 17: SAT Solvers and SMT
-
-</section>
+<p>&nbsp;</p>
 
 --- Chapter 1 ---
 
