@@ -9,7 +9,51 @@ export const bookContent: BookContent = {
       id: "modal-logic",
       title: "Modal Logic",
       content: `
+<section id="topics-covered">
+<h2>TOPICS COVERED IN THIS BOOK</h2>
 
+• Modal Logic - Possible Worlds Semantics, Kripke Frames, Normal Modal Logics
+• Temporal Logic - Linear and Branching Time, Temporal Operators, Model Checking
+• Higher-Order Logic - Second-Order Logic, Type Theory, Lambda Calculus Extensions
+• Non-Classical Logic - Intuitionistic Logic, Many-Valued Logic, Paraconsistent Logic
+• Advanced Proof Theory - Natural Deduction, Sequent Calculus, Cut Elimination
+• Computational Logic - Logic Programming, Automated Theorem Proving, SAT Solvers
+
+</section>
+
+<section id="table-of-contents">
+<h2>TABLE OF CONTENTS</h2>
+
+PART I: MODAL LOGIC
+  Chapter 1: Possible Worlds Semantics
+  Chapter 2: Normal Modal Logics (K, T, S4, S5)
+
+PART II: TEMPORAL LOGIC
+  Chapter 3: Linear Temporal Logic (LTL)
+  Chapter 4: Computation Tree Logic (CTL)
+  Chapter 5: Model Checking Applications
+
+PART III: HIGHER-ORDER LOGIC
+  Chapter 6: Second-Order Logic
+  Chapter 7: Type Theory Foundations
+  Chapter 8: Lambda Calculus and Extensions
+
+PART IV: NON-CLASSICAL LOGIC
+  Chapter 9: Intuitionistic Logic
+  Chapter 10: Many-Valued Logic
+  Chapter 11: Paraconsistent and Relevant Logic
+
+PART V: ADVANCED PROOF THEORY
+  Chapter 12: Natural Deduction Systems
+  Chapter 13: Sequent Calculus
+  Chapter 14: Cut Elimination and Normalization
+
+PART VI: COMPUTATIONAL LOGIC
+  Chapter 15: Logic Programming (Prolog)
+  Chapter 16: Automated Theorem Proving
+  Chapter 17: SAT Solvers and SMT
+
+</section>
 
 --- Chapter 1 ---
 
