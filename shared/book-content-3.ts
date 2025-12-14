@@ -9,42 +9,42 @@ export const bookContent: BookContent = {
       id: "modal-logic",
       title: "Modal Logic",
       content: `
-<p><strong>Topics covered:</strong></p>
+<p><b>Topics covered:</b></p>
 
 <p>- Modal Logic</p>
-<p class="ml-8">* Possible worlds semantics</p>
-<p class="ml-8">* Kripke frames and models</p>
-<p class="ml-8">* Normal modal logics (K, T, S4, S5)</p>
-<p class="ml-8">* Accessibility relations</p>
+<p style="margin-left: 2rem;">* Possible worlds semantics</p>
+<p style="margin-left: 2rem;">* Kripke frames and models</p>
+<p style="margin-left: 2rem;">* Normal modal logics (K, T, S4, S5)</p>
+<p style="margin-left: 2rem;">* Accessibility relations</p>
 
 <p>- Temporal Logic</p>
-<p class="ml-8">* Linear temporal logic (LTL)</p>
-<p class="ml-8">* Computation tree logic (CTL)</p>
-<p class="ml-8">* Model checking applications</p>
+<p style="margin-left: 2rem;">* Linear temporal logic (LTL)</p>
+<p style="margin-left: 2rem;">* Computation tree logic (CTL)</p>
+<p style="margin-left: 2rem;">* Model checking applications</p>
 
 <p>- Higher-Order Logic</p>
-<p class="ml-8">* Second-order logic</p>
-<p class="ml-8">* Type theory foundations</p>
-<p class="ml-8">* Lambda calculus extensions</p>
+<p style="margin-left: 2rem;">* Second-order logic</p>
+<p style="margin-left: 2rem;">* Type theory foundations</p>
+<p style="margin-left: 2rem;">* Lambda calculus extensions</p>
 
 <p>- Non-Classical Logic</p>
-<p class="ml-8">* Intuitionistic logic</p>
-<p class="ml-8">* Many-valued logic</p>
-<p class="ml-8">* Paraconsistent logic</p>
+<p style="margin-left: 2rem;">* Intuitionistic logic</p>
+<p style="margin-left: 2rem;">* Many-valued logic</p>
+<p style="margin-left: 2rem;">* Paraconsistent logic</p>
 
 <p>- Advanced Proof Theory</p>
-<p class="ml-8">* Natural deduction systems</p>
-<p class="ml-8">* Sequent calculus</p>
-<p class="ml-8">* Cut elimination</p>
+<p style="margin-left: 2rem;">* Natural deduction systems</p>
+<p style="margin-left: 2rem;">* Sequent calculus</p>
+<p style="margin-left: 2rem;">* Cut elimination</p>
 
 <p>- Computational Logic</p>
-<p class="ml-8">* Logic programming</p>
-<p class="ml-8">* Automated theorem proving</p>
-<p class="ml-8">* SAT solvers and SMT</p>
+<p style="margin-left: 2rem;">* Logic programming</p>
+<p style="margin-left: 2rem;">* Automated theorem proving</p>
+<p style="margin-left: 2rem;">* SAT solvers and SMT</p>
 
-<p>&nbsp;</p>
+<br/>
 
---- Chapter 1 ---
+<h3>Chapter 1: Possible Worlds Semantics</h3>
 
  Possible Worlds Semantics
 

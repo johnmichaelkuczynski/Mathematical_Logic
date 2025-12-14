@@ -8,41 +8,66 @@ export const bookContent: BookContent = {
     {
       id: "section-1",
       title: "Section 1",
-      content: `--- Part 1 ---
+      content: `
+<p><b>Topics covered:</b></p>
 
- Model Theory
+<p>- Model Theory</p>
+<p style="margin-left: 2rem;">* Structures and interpretations</p>
+<p style="margin-left: 2rem;">* Elementary equivalence</p>
+<p style="margin-left: 2rem;">* Löwenheim-Skolem theorems</p>
+<p style="margin-left: 2rem;">* Compactness theorem</p>
 
---- Chapter 1 ---
+<p>- Proof Theory</p>
+<p style="margin-left: 2rem;">* Formal proofs and derivations</p>
+<p style="margin-left: 2rem;">* Completeness and soundness</p>
+<p style="margin-left: 2rem;">* Cut elimination</p>
+<p style="margin-left: 2rem;">* Herbrand's theorem</p>
 
-Structures and Interpretations
+<p>- Recursion Theory</p>
+<p style="margin-left: 2rem;">* Computable functions</p>
+<p style="margin-left: 2rem;">* Decidability</p>
+<p style="margin-left: 2rem;">* Turing machines</p>
+<p style="margin-left: 2rem;">* Recursive enumerability</p>
 
-1.1 Introduction to Mathematical Structures
+<p>- Gödel's Results</p>
+<p style="margin-left: 2rem;">* First incompleteness theorem</p>
+<p style="margin-left: 2rem;">* Second incompleteness theorem</p>
+<p style="margin-left: 2rem;">* Arithmetization of syntax</p>
+<p style="margin-left: 2rem;">* Self-reference and diagonalization</p>
 
-1.2 First-Order Languages
+<br/>
 
-1.3 Structures
+<h3>Part 1: Model Theory</h3>
 
-1.4 Interpretations
+<h4>Chapter 1: Structures and Interpretations</h4>
 
-1.5 Truth and Models
+<p>1.1 Introduction to Mathematical Structures</p>
 
-1.6 Elementary Properties of Structures
+<p>1.2 First-Order Languages</p>
+
+<p>1.3 Structures</p>
+
+<p>1.4 Interpretations</p>
+
+<p>1.5 Truth and Models</p>
+
+<p>1.6 Elementary Properties of Structures</p>
 
 
 
---- Chapter 1 ---
+<h4>Chapter
 
  Homework: Structures and Interpretations
 
 Solutions to 
 
---- Chapter 1 ---
+<h4>Chapter
 
  Homework
 
 
 
---- Chapter 2 ---
+<h4>Chapter
 
 Elementary Equivalence
 
@@ -62,19 +87,19 @@ Elementary Equivalence
 
 
 
---- Chapter 2 ---
+<h4>Chapter
 
  Homework: Elementary Equivalence
 
 Solutions to 
 
---- Chapter 2 ---
+<h4>Chapter
 
  Homework
 
 
 
---- Chapter 3 ---
+<h4>Chapter
 
 Löwenheim-Skolem Theorems
 
@@ -94,19 +119,19 @@ Löwenheim-Skolem Theorems
 
 
 
---- Chapter 3 ---
+<h4>Chapter
 
  Homework: Löwenheim-Skolem Theorems
 
 Solutions to 
 
---- Chapter 3 ---
+<h4>Chapter
 
  Homework
 
 
 
---- Chapter 4 ---
+<h4>Chapter
 
 Completeness and Compactness
 
@@ -126,25 +151,25 @@ Completeness and Compactness
 
 
 
---- Chapter 4 ---
+<h4>Chapter
 
  Homework: Completeness and Compactness
 
 Solutions to 
 
---- Chapter 4 ---
+<h4>Chapter
 
  Homework
 
 
 
---- Part 2 ---
+<h3>Part
 
  Proof Theory
 
 
 
---- Chapter 5 ---
+<h4>Chapter
 
 Sequent Calculus
 
@@ -156,19 +181,19 @@ Sequent Calculus
 
 
 
---- Chapter 5 ---
+<h4>Chapter
 
  Homework: Sequent Calculus
 
 Solutions to 
 
---- Chapter 5 ---
+<h4>Chapter
 
  Homework
 
 
 
---- Chapter 6 ---
+<h4>Chapter
 
 Cut Elimination
 
@@ -184,19 +209,19 @@ Cut Elimination
 
 
 
---- Chapter 6 ---
+<h4>Chapter
 
  Homework: Cut Elimination
 
 Solutions to 
 
---- Chapter 6 ---
+<h4>Chapter
 
  Homework: Cut Elimination
 
 
 
---- Chapter 7 ---
+<h4>Chapter
 
 Normalization
 
@@ -214,19 +239,19 @@ Normalization
 
 
 
---- Chapter 7 ---
+<h4>Chapter
 
  Homework: Normalization
 
 Solutions to 
 
---- Chapter 7 ---
+<h4>Chapter
 
  Homework
 
 
 
---- Chapter 8 ---
+<h4>Chapter
 
 Consistency Proofs
 
@@ -246,25 +271,25 @@ Consistency Proofs
 
 
 
---- Chapter 8 ---
+<h4>Chapter
 
  Homework: Consistency Proofs
 
 Solutions to 
 
---- Chapter 8 ---
+<h4>Chapter
 
  Homework
 
 
 
---- Part 3 ---
+<h3>Part
 
  Recursion Theory
 
 
 
---- Chapter 9 ---
+<h4>Chapter
 
 Recursive Functions
 
@@ -284,19 +309,19 @@ Recursive Functions
 
 
 
---- Chapter 9 ---
+<h4>Chapter
 
  Homework: Recursive Functions
 
 Solutions to 
 
---- Chapter 9 ---
+<h4>Chapter
 
  Homework: Recursive Functions
 
 
 
---- Chapter 10 ---
+<h4>Chapter
 
 Turing Computability
 
@@ -316,19 +341,19 @@ Turing Computability
 
 
 
---- Chapter 10 ---
+<h4>Chapter
 
  Homework: Turing Computability
 
 Solutions to 
 
---- Chapter 10 ---
+<h4>Chapter
 
  Homework: Turing Computability
 
 
 
---- Chapter 11 ---
+<h4>Chapter
 
 Undecidability
 
@@ -348,19 +373,19 @@ Undecidability
 
 
 
---- Chapter 11 ---
+<h4>Chapter
 
  Homework: Undecidability
 
 Solutions to 
 
---- Chapter 11 ---
+<h4>Chapter
 
  Homework: Undecidability
 
 
 
---- Chapter 12 ---
+<h4>Chapter
 
 Recursively Enumerable Sets
 
@@ -380,25 +405,25 @@ Recursively Enumerable Sets
 
 
 
---- Chapter 12 ---
+<h4>Chapter
 
  Homework: Recursively Enumerable Sets
 
 Solutions to 
 
---- Chapter 12 ---
+<h4>Chapter
 
  Homework: Recursively Enumerable Sets
 
 
 
---- Part 4 ---
+<h3>Part
 
  Gödel's Results
 
 
 
---- Chapter 13 ---
+<h4>Chapter
 
 Completeness Theorem
 
@@ -418,19 +443,19 @@ Completeness Theorem
 
 
 
---- Chapter 13 ---
+<h4>Chapter
 
  Homework: Completeness Theorem
 
 Solutions to 
 
---- Chapter 13 ---
+<h4>Chapter
 
  Homework: Completeness Theorem
 
 
 
---- Chapter 14 ---
+<h4>Chapter
 
 First Incompleteness Theorem
 
@@ -450,19 +475,19 @@ First Incompleteness Theorem
 
 
 
---- Chapter 14 ---
+<h4>Chapter
 
  Homework: First Incompleteness Theorem
 
 Solutions to 
 
---- Chapter 14 ---
+<h4>Chapter
 
  Homework: First Incompleteness Theorem
 
 
 
---- Chapter 15 ---
+<h4>Chapter
 
 Second Incompleteness Theorem
 
@@ -482,19 +507,19 @@ Second Incompleteness Theorem
 
 
 
---- Chapter 15 ---
+<h4>Chapter
 
  Homework: Second Incompleteness Theorem
 
 Solutions to 
 
---- Chapter 15 ---
+<h4>Chapter
 
  Homework: Second Incompleteness Theorem
 
 
 
---- Chapter 16 ---
+<h4>Chapter
 
 Speed-up Theorems
 
@@ -514,25 +539,25 @@ Speed-up Theorems
 
 
 
---- Chapter 16 ---
+<h4>Chapter
 
  Homework: Speed-up Theorems
 
 Solutions to 
 
---- Chapter 16 ---
+<h4>Chapter
 
  Homework: Speed-up Theorems
 
 
 
---- Part 1 ---
+<h3>Part
 
  Model Theory
 
 
 
---- Chapter 1 ---
+<h4>Chapter
 
 : Structures and Interpretations
 
@@ -666,7 +691,7 @@ If structures M and N are isomorphic, then they are elementarily equivalent.
 
 
 
---- Chapter 1 ---
+<h4>Chapter
 
  Homework: Structures and Interpretations
 
@@ -714,7 +739,7 @@ If structures M and N are isomorphic, then they are elementarily equivalent.
 
  Solutions to 
 
---- Chapter 1 ---
+<h4>Chapter
 
  Homework
 
@@ -804,7 +829,7 @@ c) (ℚ,<) ≡ (ℝ,<) by Löwenheim-Skolem
 
 
 
---- Chapter 2 ---
+<h4>Chapter
 
 : Elementary Equivalence
 
@@ -916,7 +941,7 @@ Any two algebraically closed fields of the same characteristic are elementarily 
 
 
 
---- Chapter 2 ---
+<h4>Chapter
 
  Homework: Elementary Equivalence
 
@@ -962,7 +987,7 @@ Any two algebraically closed fields of the same characteristic are elementarily 
 
 Solutions to 
 
---- Chapter 2 ---
+<h4>Chapter
 
  Homework
 
@@ -1050,7 +1075,7 @@ d) Löwenheim-Skolem explains:
 
 
 
---- Chapter 3 ---
+<h4>Chapter
 
 : Löwenheim-Skolem Theorems
 
@@ -1150,7 +1175,7 @@ For uncountable κ, if T has a model of cardinality κ, it has 2^κ non-isomorph
 
 
 
---- Chapter 3 ---
+<h4>Chapter
 
  Homework: Löwenheim-Skolem Theorems
 
@@ -1204,7 +1229,7 @@ For uncountable κ, if T has a model of cardinality κ, it has 2^κ non-isomorph
 
  Solutions to 
 
---- Chapter 3 ---
+<h4>Chapter
 
  Homework
 
@@ -1320,7 +1345,7 @@ c) If not complete, two models satisfy
 
 
 
---- Chapter 4 ---
+<h4>Chapter
 
 : Completeness and Compactness
 
@@ -1454,7 +1479,7 @@ Compactness fails for:
 
 
 
---- Chapter 4 ---
+<h4>Chapter
 
  Homework: Completeness and Compactness
 
@@ -1512,7 +1537,7 @@ Compactness fails for:
 
  Solutions to 
 
---- Chapter 4 ---
+<h4>Chapter
 
  Homework
 
@@ -1628,13 +1653,13 @@ c) RCF ∪ ACF₀ consistent because
 
 
 
---- Part 2 ---
+<h3>Part
 
  Proof Theory
 
 
 
---- Chapter 5 ---
+<h4>Chapter
 
 : Sequent Calculus
 
@@ -1872,7 +1897,7 @@ If a sequent Γ ⊢ Δ is valid, then it is derivable in the sequent calculus.
 
 1. Use completeness of first-order logic (from 
 
---- Chapter 4 ---
+<h4>Chapter
 
 )
 
@@ -1956,7 +1981,7 @@ Here is a derivation of φ∧(ψ∨χ) ⊢ (φ∧ψ)∨(φ∧χ):
 
 
 
---- Chapter 5 ---
+<h4>Chapter
 
  Homework: Sequent Calculus
 
@@ -2032,7 +2057,7 @@ Here is a derivation of φ∧(ψ∨χ) ⊢ (φ∧ψ)∨(φ∧χ):
 
  Solutions to 
 
---- Chapter 5 ---
+<h4>Chapter
 
  Homework
 
@@ -2276,7 +2301,7 @@ Single-succedent restriction matches constructive interpretation
 
  Solutions to 
 
---- Chapter 5 ---
+<h4>Chapter
 
  Homework: Sequent Calculus
 
@@ -2682,7 +2707,7 @@ This system is precisely Gentzen's LJ (intuitionistic sequent calculus):
 
 
 
---- Chapter 6 ---
+<h4>Chapter
 
 : Cut Elimination
 
@@ -2892,7 +2917,7 @@ A purely existential formula ∃x₁...∃xₙφ (φ quantifier-free) is provabl
 
 
 
---- Chapter 6 ---
+<h4>Chapter
 
  Homework: Cut Elimination
 
@@ -2976,7 +3001,7 @@ c) Show that if a set of purely universal sentences has a finite model, it has a
 
  Solutions to 
 
---- Chapter 6 ---
+<h4>Chapter
 
  Homework: Cut Elimination
 
@@ -3266,7 +3291,7 @@ Common Student Mistakes to Avoid:
 
 
 
---- Chapter 7 ---
+<h4>Chapter
 
 : Normalization
 
@@ -3546,7 +3571,7 @@ The Curry-Howard correspondence extends to dependent type systems:
 
 
 
---- Chapter 7 ---
+<h4>Chapter
 
  Homework: Normalization
 
@@ -3644,7 +3669,7 @@ c) Prove that if a formula φ containing only ∧,→ is provable classically, i
 
 Solutions to 
 
---- Chapter 7 ---
+<h4>Chapter
 
  Homework
 
@@ -4208,7 +4233,7 @@ Key Insights:
 
 
 
---- Chapter 8 ---
+<h4>Chapter
 
 : Consistency Proofs
 
@@ -4364,7 +4389,7 @@ Consistency of hyperbolic geometry relative to Euclidean geometry:
 
 
 
---- Chapter 8 ---
+<h4>Chapter
 
  Homework: Consistency Proofs
 
@@ -4426,7 +4451,7 @@ Consistency of hyperbolic geometry relative to Euclidean geometry:
 
  Solutions to 
 
---- Chapter 8 ---
+<h4>Chapter
 
  Homework
 
@@ -4685,13 +4710,13 @@ Important considerations:
 
 
 
---- Part 3 ---
+<h3>Part
 
  Recursion Theory
 
 
 
---- Chapter 9 ---
+<h4>Chapter
 
 : Recursive Functions
 
@@ -4841,7 +4866,7 @@ The Ackermann function:
 
 
 
---- Chapter 9 ---
+<h4>Chapter
 
  Homework: Recursive Functions
 
@@ -4895,7 +4920,7 @@ The Ackermann function:
 
 Solutions to 
 
---- Chapter 9 ---
+<h4>Chapter
 
  Homework: Recursive Functions
 
@@ -5077,7 +5102,7 @@ A(2,3) =
 
 
 
---- Chapter 10 ---
+<h4>Chapter
 
 : Turing Computability
 
@@ -5291,7 +5316,7 @@ For alphabet {0,1,□}:
 
 
 
---- Chapter 10 ---
+<h4>Chapter
 
  Homework: Turing Computability
 
@@ -5345,7 +5370,7 @@ For alphabet {0,1,□}:
 
 Solutions to 
 
---- Chapter 10 ---
+<h4>Chapter
 
  Homework: Turing Computability
 
@@ -5691,7 +5716,7 @@ Key insights:
 
 
 
---- Chapter 11 ---
+<h4>Chapter
 
 : Undecidability
 
@@ -5871,7 +5896,7 @@ The problem of whether finite set of tiles can tile plane is undecidable.
 
 
 
---- Chapter 11 ---
+<h4>Chapter
 
  Homework: Undecidability
 
@@ -5930,7 +5955,7 @@ The problem of whether finite set of tiles can tile plane is undecidable.
 
 Solutions to 
 
---- Chapter 11 ---
+<h4>Chapter
 
  Homework: Undecidability
 
@@ -6244,7 +6269,7 @@ Key insights:
 
 
 
---- Chapter 12 ---
+<h4>Chapter
 
 : Recursively Enumerable Sets
 
@@ -6403,7 +6428,7 @@ A = {x | ⟨n,x⟩ ∈ U}
 
 
 
---- Chapter 12 ---
+<h4>Chapter
 
  Homework: Recursively Enumerable Sets
 
@@ -6465,7 +6490,7 @@ A = {x | ⟨n,x⟩ ∈ U}
 
  Solutions to 
 
---- Chapter 12 ---
+<h4>Chapter
 
  Homework: Recursively Enumerable Sets
 
@@ -6755,7 +6780,7 @@ Key Techniques:
 
 
 
---- Part 4 ---
+<h3>Part
 
  Gödel's Results
 
@@ -6763,7 +6788,7 @@ xxx
 
 
 
---- Chapter 13 ---
+<h4>Chapter
 
 : Completeness Theorem
 
@@ -6933,7 +6958,7 @@ First-order logic cannot express:
 
 
 
---- Chapter 13 ---
+<h4>Chapter
 
  Homework: Completeness Theorem
 
@@ -6997,7 +7022,7 @@ Remember to justify each step and explain key insights.
 
  Solutions to 
 
---- Chapter 13 ---
+<h4>Chapter
 
  Homework: Completeness Theorem
 
@@ -7329,7 +7354,7 @@ Key Insights:
 
 
 
---- Chapter 14 ---
+<h4>Chapter
 
 : First Incompleteness Theorem
 
@@ -7511,7 +7536,7 @@ Arithmetic truth is not arithmetically definable.
 
 
 
---- Chapter 14 ---
+<h4>Chapter
 
  Homework: First Incompleteness Theorem
 
@@ -7567,7 +7592,7 @@ Remember to provide detailed proofs and explain key insights.
 
  Solutions to 
 
---- Chapter 14 ---
+<h4>Chapter
 
  Homework: First Incompleteness Theorem
 
@@ -7933,7 +7958,7 @@ Key Insights:
 
 
 
---- Chapter 15 ---
+<h4>Chapter
 
 : Second Incompleteness Theorem
 
@@ -8063,7 +8088,7 @@ Second-order arithmetic cannot prove its own consistency.
 
 
 
---- Chapter 15 ---
+<h4>Chapter
 
  Homework: Second Incompleteness Theorem
 
@@ -8119,7 +8144,7 @@ Remember to justify each step carefully.
 
 Solutions to 
 
---- Chapter 15 ---
+<h4>Chapter
 
  Homework: Second Incompleteness Theorem
 
@@ -8503,7 +8528,7 @@ Key Insights:
 
 
 
---- Chapter 16 ---
+<h4>Chapter
 
 : Speed-up Theorems
 
@@ -8611,7 +8636,7 @@ There exist theories T₁, T₂ with mutual speed-up:
 
 
 
---- Chapter 16 ---
+<h4>Chapter
 
  Homework: Speed-up Theorems
 
@@ -8667,7 +8692,7 @@ Please justify all steps carefully.
 
  Solutions to 
 
---- Chapter 16 ---
+<h4>Chapter
 
  Homework: Speed-up Theorems
 
