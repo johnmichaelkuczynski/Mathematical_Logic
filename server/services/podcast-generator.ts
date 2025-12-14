@@ -23,6 +23,11 @@ async function generatePerplexityResponse(prompt: string, systemPrompt: string):
   return generateAIResponse("perplexity", prompt, false, [], 0);
 }
 
+async function generateGrokResponse(prompt: string, systemPrompt: string): Promise<string> {
+  const { generateAIResponse } = await import("./ai-models");
+  return generateAIResponse("grok", prompt, false, [], 0);
+}
+
 interface PodcastGenerationOptions {
   sourceText: string;
   model: AIModel;
@@ -153,6 +158,11 @@ Please create a comprehensive podcast-style summary following the structure prov
         result = await generatePerplexityResponse(prompt, systemPrompt);
         break;
       case "deepseek":
+        result = await generateDeepSeekResponse(prompt, systemPrompt);
+        break;
+      case "grok":
+        result = await generateGrokResponse(prompt, systemPrompt);
+        break;
       default:
         result = await generateDeepSeekResponse(prompt, systemPrompt);
         break;

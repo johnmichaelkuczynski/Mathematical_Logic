@@ -23,12 +23,19 @@ const anthropic = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY_ENV_VAR || "",
 });
 
+// Grok (xAI) client - OpenAI-compatible API
+const grokClient = new OpenAI({
+  apiKey: process.env.XAI_API_KEY || "",
+  baseURL: "https://api.x.ai/v1",
+});
+
 function getModelDisplayName(model: AIModel): string {
   const modelNames = {
     deepseek: "DeepSeek",
     openai: "OpenAI",
     anthropic: "Anthropic",
-    perplexity: "Perplexity"
+    perplexity: "Perplexity",
+    grok: "Zhi 5"
   };
   return modelNames[model] || model;
 }
@@ -126,6 +133,9 @@ Please rewrite the text according to these instructions:`;
       case "deepseek":
         result = await generateDeepSeekResponse(prompt, systemPrompt);
         break;
+      case "grok":
+        result = await generateGrokResponse(prompt, systemPrompt);
+        break;
       default:
         throw new Error(`Unsupported model: ${model}`);
     }
@@ -178,6 +188,11 @@ Provide a brief, enlightening explanation that helps the user understand Wittgen
         result = await generatePerplexityResponse(prompt, systemPrompt);
         break;
       case "deepseek":
+        result = await generateDeepSeekResponse(prompt, systemPrompt);
+        break;
+      case "grok":
+        result = await generateGrokResponse(prompt, systemPrompt);
+        break;
       default:
         result = await generateDeepSeekResponse(prompt, systemPrompt);
         break;
@@ -252,6 +267,11 @@ Respond thoughtfully to continue our discussion about this passage from the Trac
         result = await generatePerplexityResponse(prompt, systemPrompt);
         break;
       case "deepseek":
+        result = await generateDeepSeekResponse(prompt, systemPrompt);
+        break;
+      case "grok":
+        result = await generateGrokResponse(prompt, systemPrompt);
+        break;
       default:
         result = await generateDeepSeekResponse(prompt, systemPrompt);
         break;
@@ -322,6 +342,9 @@ CRITICAL FORMATTING RULES:
         break;
       case "deepseek":
         result = await generateDeepSeekResponse(prompt, systemPrompt);
+        break;
+      case "grok":
+        result = await generateGrokResponse(prompt, systemPrompt);
         break;
       default:
         throw new Error(`Unsupported AI model: ${model}`);
@@ -450,6 +473,9 @@ ${includeAnswerKey ? 'Please provide both the test questions AND a separate answ
       case "deepseek":
         result = await generateDeepSeekResponse(fullPrompt, systemPrompt);
         break;
+      case "grok":
+        result = await generateGrokResponse(fullPrompt, systemPrompt);
+        break;
       default:
         throw new Error(`Unsupported AI model: ${model}`);
     }
@@ -545,6 +571,9 @@ Please provide a well-structured study guide that helps students understand and 
         break;
       case "deepseek":
         result = await generateDeepSeekResponse(fullPrompt, systemPrompt);
+        break;
+      case "grok":
+        result = await generateGrokResponse(fullPrompt, systemPrompt);
         break;
       default:
         throw new Error(`Unsupported AI model: ${model}`);
@@ -686,6 +715,9 @@ This answer key is MANDATORY for proper grading functionality.`;
       case "deepseek":
         result = await generateDeepSeekResponse(fullPrompt, systemPrompt);
         break;
+      case "grok":
+        result = await generateGrokResponse(fullPrompt, systemPrompt);
+        break;
       default:
         throw new Error(`Unsupported AI model: ${model}`);
     }
@@ -753,4 +785,18 @@ async function generateDeepSeekResponse(prompt: string, systemPrompt: string): P
     }
     throw error;
   }
+}
+
+async function generateGrokResponse(prompt: string, systemPrompt: string): Promise<string> {
+  const response = await grokClient.chat.completions.create({
+    model: "grok-3-latest",
+    messages: [
+      { role: "system", content: systemPrompt },
+      { role: "user", content: prompt }
+    ],
+    max_tokens: 500,
+    temperature: 0.1,
+  });
+
+  return response.choices[0].message.content || "I apologize, but I couldn't generate a response.";
 }

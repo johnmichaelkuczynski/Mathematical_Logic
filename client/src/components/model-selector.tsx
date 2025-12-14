@@ -12,6 +12,7 @@ const modelOptions = [
   { value: "openai", label: "OpenAI" },
   { value: "anthropic", label: "Anthropic" },
   { value: "perplexity", label: "Perplexity" },
+  { value: "grok", label: "Zhi 5" },
 ] as const;
 
 export default function ModelSelector({ selectedModel, onModelChange }: ModelSelectorProps) {

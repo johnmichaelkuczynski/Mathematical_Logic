@@ -234,7 +234,7 @@ export type InsertTestResult = z.infer<typeof insertTestResultSchema>;
 
 
 // AI Models
-export type AIModel = "deepseek" | "openai" | "anthropic" | "perplexity";
+export type AIModel = "deepseek" | "openai" | "anthropic" | "perplexity" | "grok";
 
 // Request schemas
 export const chatRequestSchema = z.object({
