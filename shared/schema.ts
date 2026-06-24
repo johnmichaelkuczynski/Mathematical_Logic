@@ -239,20 +239,20 @@ export type AIModel = "deepseek" | "openai" | "anthropic" | "perplexity" | "grok
 // Request schemas
 export const chatRequestSchema = z.object({
   message: z.string(),
-  model: z.enum(["deepseek", "openai", "anthropic", "perplexity"]),
+  model: z.enum(["deepseek", "openai", "anthropic", "perplexity", "grok"]),
   bookIndex: z.number().default(0),
 });
 
 export const instructionRequestSchema = z.object({
   instruction: z.string(),
-  model: z.enum(["deepseek", "openai", "anthropic", "perplexity"]),
+  model: z.enum(["deepseek", "openai", "anthropic", "perplexity", "grok"]),
   bookIndex: z.number().default(0),
 });
 
 export const rewriteRequestSchema = z.object({
   originalText: z.string(),
   instructions: z.string(),
-  model: z.enum(["deepseek", "openai", "anthropic", "perplexity"]),
+  model: z.enum(["deepseek", "openai", "anthropic", "perplexity", "grok"]),
   chunkIndex: z.number().optional(),
   parentRewriteId: z.number().optional(),
 });
@@ -260,21 +260,21 @@ export const rewriteRequestSchema = z.object({
 export const quizRequestSchema = z.object({
   sourceText: z.string(),
   instructions: z.string().optional(),
-  model: z.enum(["deepseek", "openai", "anthropic", "perplexity"]),
+  model: z.enum(["deepseek", "openai", "anthropic", "perplexity", "grok"]),
   chunkIndex: z.number().optional(),
 });
 
 export const studyGuideRequestSchema = z.object({
   sourceText: z.string(),
   instructions: z.string().optional(),
-  model: z.enum(["deepseek", "openai", "anthropic", "perplexity"]),
+  model: z.enum(["deepseek", "openai", "anthropic", "perplexity", "grok"]),
   chunkIndex: z.number().optional(),
 });
 
 export const studentTestRequestSchema = z.object({
   sourceText: z.string(),
   instructions: z.string().optional(),
-  model: z.enum(["deepseek", "openai", "anthropic", "perplexity"]),
+  model: z.enum(["deepseek", "openai", "anthropic", "perplexity", "grok"]),
   chunkIndex: z.number().optional(),
   questionTypes: z.array(z.enum(["multiple_choice", "short_answer", "long_answer"])).optional(),
   questionCount: z.number().min(1).max(30).optional(),

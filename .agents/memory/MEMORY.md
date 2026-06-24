@@ -1,0 +1,2 @@
+- [Book content rendering & format](book-content-rendering.md) — section content is HTML-escaped on render, so book content must be plain text; raw tags show literally.
+- [Adding an AI model](adding-ai-models.md) — a UI-selectable model must also be added to all 6 Zod request enums in shared/schema.ts or requests are rejected.

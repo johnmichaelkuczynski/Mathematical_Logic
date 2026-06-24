@@ -225,7 +225,7 @@ export default function LivingBook() {
                   {allBooks[currentBookIndex]?.subtitle || "Mathematical Logic"}
                 </h1>
                 <a 
-                  href="mailto:contact@zhisystems.ai"
+                  href="mailto:zhi@zhicourses.org"
                   className="text-xs text-blue-600 hover:text-blue-800 hover:underline hidden sm:block"
                 >
                   Contact Us
