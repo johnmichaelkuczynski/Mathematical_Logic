@@ -13,37 +13,40 @@ interface SpeechSynthesisResult {
 }
 
 export class AzureSpeechService {
-  private config: AzureSpeechConfig;
+  private config: AzureSpeechConfig | null = null;
 
   constructor() {
-    if (!process.env.AZURE_SPEECH_KEY || !process.env.AZURE_SPEECH_ENDPOINT) {
-      throw new Error('Azure Speech Service not configured - missing AZURE_SPEECH_KEY or AZURE_SPEECH_ENDPOINT');
-    }
+    if (process.env.AZURE_SPEECH_KEY && process.env.AZURE_SPEECH_ENDPOINT) {
+      const endpointMatch = process.env.AZURE_SPEECH_ENDPOINT.match(/https:\/\/([^.]+)\.tts\.speech\.microsoft\.com/);
+      const region = endpointMatch ? endpointMatch[1] : 'eastus';
 
-    // Extract region from endpoint (e.g., https://eastus.tts.speech.microsoft.com/ -> eastus)
-    const endpointMatch = process.env.AZURE_SPEECH_ENDPOINT.match(/https:\/\/([^.]+)\.tts\.speech\.microsoft\.com/);
-    const region = endpointMatch ? endpointMatch[1] : 'eastus';
+      let endpoint = process.env.AZURE_SPEECH_ENDPOINT;
+      if (!endpoint.includes('tts.speech.microsoft.com')) {
+        endpoint = `https://${region}.tts.speech.microsoft.com/`;
+      }
+      if (!endpoint.endsWith('/')) {
+        endpoint += '/';
+      }
 
-    // Ensure the endpoint has the correct format for TTS API
-    let endpoint = process.env.AZURE_SPEECH_ENDPOINT;
-    if (!endpoint.includes('tts.speech.microsoft.com')) {
-      // If endpoint doesn't include TTS path, construct it
-      endpoint = `https://${region}.tts.speech.microsoft.com/`;
+      this.config = {
+        key: process.env.AZURE_SPEECH_KEY,
+        region,
+        endpoint,
+      };
+    } else {
+      console.warn('Azure Speech Service not configured - missing AZURE_SPEECH_KEY or AZURE_SPEECH_ENDPOINT. Podcast/TTS features will be unavailable.');
     }
-    if (!endpoint.endsWith('/')) {
-      endpoint += '/';
-    }
+  }
 
-    this.config = {
-      key: process.env.AZURE_SPEECH_KEY,
-      region: region,
-      endpoint: endpoint
-    };
+  isConfigured(): boolean {
+    return this.config !== null;
   }
 
   async synthesizeSpeech(text: string, voice: string = 'en-US-JennyNeural'): Promise<SpeechSynthesisResult> {
+    if (!this.config) {
+      throw new Error('Azure Speech Service not configured - missing AZURE_SPEECH_KEY or AZURE_SPEECH_ENDPOINT');
+    }
     try {
-      // Create SSML from text
       const ssml = this.createSSML(text, voice);
 
       const response = await fetch(`${this.config.endpoint}cognitiveservices/v1`, {
@@ -52,9 +55,9 @@ export class AzureSpeechService {
           'Ocp-Apim-Subscription-Key': this.config.key,
           'Content-Type': 'application/ssml+xml',
           'X-Microsoft-OutputFormat': 'audio-16khz-128kbitrate-mono-mp3',
-          'User-Agent': 'NewMathematicalLogic-PodcastApp'
+          'User-Agent': 'NewMathematicalLogic-PodcastApp',
         },
-        body: ssml
+        body: ssml,
       });
 
       if (!response.ok) {
@@ -63,11 +66,7 @@ export class AzureSpeechService {
       }
 
       const audioBuffer = Buffer.from(await response.arrayBuffer());
-      
-      return {
-        audioBuffer,
-        contentType: 'audio/mpeg'
-      };
+      return { audioBuffer, contentType: 'audio/mpeg' };
     } catch (error) {
       console.error('Azure Speech synthesis error:', error);
       throw new Error(`Failed to synthesize speech: ${error instanceof Error ? error.message : String(error)}`);
@@ -75,16 +74,13 @@ export class AzureSpeechService {
   }
 
   async synthesizePodcastPreview(text: string, voice: string = 'en-US-JennyNeural'): Promise<SpeechSynthesisResult> {
-    // Create a 30-second preview by truncating text
     const words = text.split(' ');
-    const previewWords = words.slice(0, Math.min(50, words.length)); // Approximately 30 seconds of speech
+    const previewWords = words.slice(0, Math.min(50, words.length));
     const previewText = previewWords.join(' ') + '...';
-    
     return this.synthesizeSpeech(previewText, voice);
   }
 
   private createSSML(text: string, voice: string): string {
-    // Escape XML special characters
     const escapedText = text
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
@@ -104,17 +100,12 @@ export class AzureSpeechService {
 
   saveAudioFile(audioBuffer: Buffer, filename: string): string {
     try {
-      // Ensure audio directory exists
       const audioDir = path.join(process.cwd(), 'dist', 'public', 'audio');
       if (!fs.existsSync(audioDir)) {
         fs.mkdirSync(audioDir, { recursive: true });
       }
-
-      // Save the audio file
       const filePath = path.join(audioDir, filename);
       fs.writeFileSync(filePath, audioBuffer);
-
-      // Return the public URL
       return `/audio/${filename}`;
     } catch (error) {
       console.error('Error saving audio file:', error);
@@ -129,7 +120,7 @@ export class AzureSpeechService {
       { name: 'en-US-AriaNeural', displayName: 'Aria (Female)', gender: 'female' },
       { name: 'en-US-GuyNeural', displayName: 'Guy (Male)', gender: 'male' },
       { name: 'en-US-JaneNeural', displayName: 'Jane (Female)', gender: 'female' },
-      { name: 'en-US-JasonNeural', displayName: 'Jason (Male)', gender: 'male' }
+      { name: 'en-US-JasonNeural', displayName: 'Jason (Male)', gender: 'male' },
     ];
   }
 }
