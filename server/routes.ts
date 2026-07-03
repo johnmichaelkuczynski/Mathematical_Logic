@@ -69,7 +69,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Get chat history
-  app.get("/api/chat/history", async (req, res) => {
+  app.get("/api/chat/history", requireAuth, async (req, res) => {
     try {
       const bookIndex = parseInt(req.query.bookIndex as string) || 0;
       const messages = await storage.getChatMessages(bookIndex);
@@ -81,7 +81,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Clear chat history
-  app.delete("/api/chat/clear", async (req, res) => {
+  app.delete("/api/chat/clear", requireAuth, async (req, res) => {
     try {
       const bookIndex = parseInt(req.query.bookIndex as string) || 0;
       await storage.clearChatMessages(bookIndex);
@@ -122,7 +122,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Get rewrites endpoint
-  app.get("/api/rewrites", async (req, res) => {
+  app.get("/api/rewrites", requireAuth, async (req, res) => {
     try {
       const rewrites = await storage.getRewrites();
       res.json(rewrites);
@@ -241,7 +241,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Get quizzes endpoint
-  app.get("/api/quizzes", async (req, res) => {
+  app.get("/api/quizzes", requireAuth, async (req, res) => {
     try {
       const quizzes = await storage.getQuizzes();
       res.json(quizzes);
@@ -281,7 +281,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Get study guides endpoint
-  app.get("/api/study-guides", async (req, res) => {
+  app.get("/api/study-guides", requireAuth, async (req, res) => {
     try {
       const studyGuides = await storage.getStudyGuides();
       res.json(studyGuides);
@@ -322,7 +322,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Get student tests endpoint
-  app.get("/api/student-tests", async (req, res) => {
+  app.get("/api/student-tests", requireAuth, async (req, res) => {
     try {
       const studentTests = await storage.getStudentTests();
       res.json(studentTests);
@@ -863,7 +863,7 @@ FEEDBACK: [explanation focusing on content accuracy]`;
   });
 
   // Get podcasts endpoint
-  app.get("/api/podcasts", async (req, res) => {
+  app.get("/api/podcasts", requireAuth, async (req, res) => {
     try {
       const podcasts = await storage.getPodcasts();
       res.json(podcasts);

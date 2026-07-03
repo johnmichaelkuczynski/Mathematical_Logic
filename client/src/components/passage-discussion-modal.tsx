@@ -8,6 +8,7 @@ import { useMutation } from "@tanstack/react-query";
 import { renderMathInElement } from "@/lib/math-renderer";
 import { useToast } from "@/hooks/use-toast";
 import { downloadPDF, emailContent, copyToClipboard } from "@/lib/export-utils";
+import { apiRequest } from "@/lib/queryClient";
 import type { AIModel } from "@shared/schema";
 
 interface PassageDiscussionModalProps {
@@ -118,18 +119,11 @@ export default function PassageDiscussionModal({
   // Generate initial explanation when modal opens
   const initialExplanationMutation = useMutation({
     mutationFn: async (data: { passage: string; model: AIModel }) => {
-      const response = await fetch("/api/passage-explanation", {
+      const response = await apiRequest("/api/passage-explanation", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
         body: JSON.stringify(data)
       });
-      
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-      }
-      
+
       const result = await response.json();
       return result;
     },
@@ -156,18 +150,11 @@ export default function PassageDiscussionModal({
   // Send user message and get AI response
   const discussionMutation = useMutation({
     mutationFn: async (data: { message: string; passage: string; model: AIModel; conversationHistory: DiscussionMessage[] }) => {
-      const response = await fetch("/api/passage-discussion", {
+      const response = await apiRequest("/api/passage-discussion", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
         body: JSON.stringify(data)
       });
-      
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-      }
-      
+
       const result = await response.json();
       return result;
     },

@@ -1,2 +1,3 @@
 - [Book content rendering & format](book-content-rendering.md) — section content is HTML-escaped on render, so book content must be plain text; raw tags show literally.
 - [Adding an AI model](adding-ai-models.md) — a UI-selectable model must also be added to all 6 Zod request enums in shared/schema.ts or requests are rejected.
+- [Clerk token on all client calls](clerk-token-client-calls.md) — every client call to a requireAuth endpoint must use apiRequest/apiGet; raw fetch 401s. FormData can't use the JSON helper, attach Bearer manually.

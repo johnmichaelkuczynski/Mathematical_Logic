@@ -70,9 +70,21 @@ export function useSpeechRecognition() {
           const formData = new FormData();
           formData.append('audio', audioBlob, 'recording.webm');
 
+          // Attach the Clerk session token (FormData sets its own Content-Type,
+          // so we can't use the JSON apiRequest helper here).
+          const authHeaders: Record<string, string> = {};
+          try {
+            const token = await (window as any).Clerk?.session?.getToken();
+            if (token) authHeaders.Authorization = `Bearer ${token}`;
+          } catch (e) {
+            console.error("Failed to get Clerk token:", e);
+          }
+
           const response = await fetch('/api/transcribe', {
             method: 'POST',
-            body: formData
+            headers: authHeaders,
+            body: formData,
+            credentials: 'include'
           });
 
           if (!response.ok) {

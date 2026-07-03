@@ -91,17 +91,11 @@ export default function RewriteModal({
       parentRewriteId?: number;
     }) => {
       try {
-        const response = await fetch("/api/rewrite", {
+        const response = await apiRequest("/api/rewrite", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(data),
         });
-        
-        if (!response.ok) {
-          const errorData = await response.json().catch(() => ({}));
-          throw new Error(errorData.error || `HTTP ${response.status}: ${response.statusText}`);
-        }
-        
+
         return await response.json();
       } catch (error) {
         console.error("Rewrite API error:", error);
