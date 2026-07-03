@@ -7,6 +7,19 @@ async function throwIfResNotOk(res: Response) {
   }
 }
 
+// Attach the Clerk session token so the backend can authenticate the request.
+async function getAuthHeaders(): Promise<Record<string, string>> {
+  try {
+    const token = await (window as any).Clerk?.session?.getToken();
+    if (token) {
+      return { Authorization: `Bearer ${token}` };
+    }
+  } catch (error) {
+    console.error("Failed to get Clerk token:", error);
+  }
+  return {};
+}
+
 export async function apiRequest(
   url: string,
   options?: {
@@ -16,11 +29,14 @@ export async function apiRequest(
   }
 ): Promise<Response> {
   const { method = 'GET', body, headers = {} } = options || {};
-  
+
+  const authHeaders = await getAuthHeaders();
+
   const res = await fetch(url, {
     method,
     headers: {
       'Content-Type': 'application/json',
+      ...authHeaders,
       ...headers,
     },
     body,
@@ -33,8 +49,11 @@ export async function apiRequest(
 
 // Helper function for GET requests that returns JSON directly
 export async function apiGet(url: string): Promise<any> {
+  const authHeaders = await getAuthHeaders();
+
   const res = await fetch(url, {
     method: "GET",
+    headers: { ...authHeaders },
     credentials: "include",
   });
 
@@ -48,7 +67,10 @@ export const getQueryFn: <T>(options: {
 }) => QueryFunction<T> =
   ({ on401: unauthorizedBehavior }) =>
   async ({ queryKey }) => {
+    const authHeaders = await getAuthHeaders();
+
     const res = await fetch(queryKey[0] as string, {
+      headers: { ...authHeaders },
       credentials: "include",
     });
 

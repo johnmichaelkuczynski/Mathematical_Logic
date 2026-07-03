@@ -819,12 +819,11 @@ FEEDBACK: [explanation focusing on content accuracy]`;
     };
   }
 
-  // Podcast generation endpoint with authentication
-  app.post("/api/generate-podcast", async (req, res) => {
+  // Podcast generation endpoint (requires a signed-in Clerk user)
+  app.post("/api/generate-podcast", requireAuth, async (req, res) => {
     try {
       const { sourceText, customInstructions, isDefaultMode, voice, chunkIndex, model } = req.body;
-      const user = await getCurrentUser(req);
-      
+
       if (!sourceText || !model) {
         return res.status(400).json({ error: "Missing required fields: sourceText, model" });
       }
@@ -836,23 +835,7 @@ FEEDBACK: [explanation focusing on content accuracy]`;
         customInstructions,
         voice: voice || 'en-US-JennyNeural'
       });
-      
-      // Check if user has access to full features
-      let script = podcastResult.script;
-      let audioUrl = podcastResult.audioUrl;
-      let isPreview = false;
-      
-      if (!canAccessFeature(user)) {
-        script = podcastResult.previewScript || script.substring(0, 200) + '...\n\n[Preview only - Register to access full podcast]';
-        audioUrl = podcastResult.previewAudioUrl;
-        isPreview = true;
-      } else {
-        // Deduct 5 credits for full podcast (more expensive due to audio generation)
-        if (!isAdmin(user)) {
-          await storage.updateUserCredits(user!.id, user!.credits - 5);
-        }
-      }
-      
+
       const savedPodcast = await storage.createPodcast({
         sourceText,
         script: podcastResult.script,
@@ -866,12 +849,12 @@ FEEDBACK: [explanation focusing on content accuracy]`;
       res.json({ 
         podcast: {
           id: savedPodcast.id,
-          script,
-          audioUrl,
+          script: podcastResult.script,
+          audioUrl: podcastResult.audioUrl,
           isDefaultMode: isDefaultMode !== false,
           timestamp: savedPodcast.timestamp
         },
-        isPreview 
+        isPreview: false
       });
     } catch (error) {
       console.error("Podcast generation error:", error);

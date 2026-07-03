@@ -287,25 +287,6 @@ export const submitTestRequestSchema = z.object({
 
 
 
-export const registerRequestSchema = z.object({
-  username: z.string().min(3).max(50),
-  password: z.string().min(3),
-  email: z.string().email().optional(),
-});
-
-export const loginRequestSchema = z.object({
-  username: z.string(),
-  password: z.string(),
-});
-
-export const purchaseRequestSchema = z.object({
-  amount: z.string(), // PayPal amount as string
-  credits: z.number().min(1),
-  currency: z.string().default("USD"),
-});
-
-
-
 // Export request types
 export type ChatRequest = z.infer<typeof chatRequestSchema>;
 export type InstructionRequest = z.infer<typeof instructionRequestSchema>;
@@ -313,7 +294,3 @@ export type RewriteRequest = z.infer<typeof rewriteRequestSchema>;
 export type QuizRequest = z.infer<typeof quizRequestSchema>;
 export type StudyGuideRequest = z.infer<typeof studyGuideRequestSchema>;
 export type StudentTestRequest = z.infer<typeof studentTestRequestSchema>;
-
-export type RegisterRequest = z.infer<typeof registerRequestSchema>;
-export type LoginRequest = z.infer<typeof loginRequestSchema>;
-export type PurchaseRequest = z.infer<typeof purchaseRequestSchema>;
