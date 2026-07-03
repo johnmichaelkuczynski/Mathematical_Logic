@@ -90,7 +90,7 @@ export const purchases = pgTable("purchases", {
 
 export const testResults = pgTable("test_results", {
   id: serial("id").primaryKey(),
-  userId: integer("user_id").notNull(),
+  userId: integer("user_id"),
   studentTestId: integer("student_test_id").notNull(),
   userAnswers: text("user_answers").notNull(), // JSON string of user answers
   correctAnswers: text("correct_answers").notNull(), // JSON string of correct answers
@@ -196,7 +196,6 @@ export const insertPurchaseSchema = createInsertSchema(purchases).pick({
 });
 
 export const insertTestResultSchema = createInsertSchema(testResults).pick({
-  userId: true,
   studentTestId: true,
   userAnswers: true,
   correctAnswers: true,
